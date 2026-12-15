@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escritório com estante iluminada em 3D · Rosa França Planejados</title>
+<meta name="description" content="Estante em laca off-white com prateleiras iluminadas, cantinho do café com portas em palhinha e bancada de trabalho em madeira. Gire e abra as portas para ver por dentro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Karla:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light;--ink:#241C16;--ink2:#2F2620;--brown:#4E3F33;--soft:#6E5B4C;--gold:#B08D57;--goldhi:#E3CE9B;--paper:#EAE6DE;--paper2:#E1DCD2;--paper3:#F2EFE9;--line:rgba(78,63,51,.2);--fd:"Jost","Futura","Century Gothic",sans-serif;--fb:"Karla","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--brown);font:16px/1.55 var(--fb);overflow-x:clip;-webkit-font-smoothing:antialiased}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px;height:58px;background:var(--ink);color:var(--paper3)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--paper3);text-decoration:none;font:400 15px var(--fd);letter-spacing:.18em}
+.brand svg{width:22px;height:24px;color:var(--gold)}
+header a.volta{color:var(--goldhi);font-size:14px;text-decoration:none}
+main{display:grid;grid-template-columns:minmax(0,1fr) 360px;height:calc(100vh - 58px);min-height:560px}
+#cena{position:relative;overflow:hidden;background:var(--paper2);touch-action:none}
+#cena canvas{display:block;width:100%;height:100%;outline:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;font:400 18px var(--fd);color:var(--soft);pointer-events:none}
+.dica{position:absolute;left:16px;bottom:16px;background:rgba(36,28,22,.82);color:var(--paper3);font-size:13px;padding:8px 12px;border-radius:2px;pointer-events:none;transition:opacity .6s}
+.vistas{position:absolute;z-index:3;left:16px;top:16px;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 32px)}
+.vistas button,.tog{font:500 14px var(--fb);min-height:40px;padding:0 14px;border:1px solid var(--line);background:rgba(242,239,233,.92);color:var(--brown);border-radius:2px;cursor:pointer}
+.vistas button[aria-pressed=true]{background:var(--ink);color:var(--paper3);border-color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.hs{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:2px solid #fff;background:var(--gold);color:#fff;font:500 15px var(--fd);cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25);display:grid;place-items:center;padding:0}
+.hs::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(176,141,87,.7);animation:pulso 2.2s infinite}
+@keyframes pulso{from{transform:scale(.8);opacity:1}to{transform:scale(1.5);opacity:0}}
+#balao{position:absolute;max-width:240px;background:var(--paper3);color:var(--ink);font-size:14px;line-height:1.4;padding:10px 12px;border-radius:2px;box-shadow:0 8px 28px rgba(36,28,22,.2);pointer-events:none;opacity:0;transition:opacity .25s}
+aside{background:var(--paper3);border-left:1px solid var(--line);overflow-y:auto;padding:24px 22px 28px;display:flex;flex-direction:column;gap:20px}
+aside small{display:block;color:var(--soft);font-size:13px}
+h1{font:300 34px/1.08 var(--fd);color:var(--ink);margin:4px 0 8px}
+p{margin:0}
+h2{font:500 15px var(--fd);color:var(--ink);margin:0 0 10px;letter-spacing:.02em}
+.foto{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center}
+.foto img{width:110px;height:138px;object-fit:cover;border-radius:2px}
+.sw{display:flex;flex-wrap:wrap;gap:10px}
+.sw button{width:44px;height:44px;border-radius:50%;border:2px solid var(--paper3);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--gold)}
+.nome{font-size:14px;color:var(--soft);margin-top:6px;min-height:20px}
+.tog{width:100%;display:flex;align-items:center;justify-content:space-between;min-height:46px}
+.tog[aria-pressed=true]{background:var(--ink);color:var(--paper3)}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;background:#1f7a4d;color:#fff;text-decoration:none;font:500 16px var(--fb);border-radius:2px}
+.cta:hover{background:#196a42}
+.nota{font-size:13px;color:var(--soft);border-top:1px solid var(--line);padding-top:14px}
+.nav{display:flex;justify-content:space-between;gap:10px;font-size:14px}.nav a{color:var(--brown);text-decoration:none;border-bottom:1px solid var(--gold)}
+@media(max-width:860px){.vistas button{min-height:36px;padding:0 10px;font-size:13px}.dica{right:16px}main{grid-template-columns:1fr;height:auto}#cena{height:68vh;min-height:420px}aside{border-left:0;border-top:1px solid var(--line)}h1{font-size:30px}}
+@media(prefers-reduced-motion:reduce){.hs::after{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="https://www.rosafrancaplanejados.com.br/" aria-label="Rosa França, página inicial"><svg viewBox="490 435 969 1015" fill="currentColor" aria-hidden="true"><rect x="490" y="435" width="95" height="1015"/><rect x="490" y="435" width="875" height="95"/><rect x="1270" y="435" width="95" height="570"/><rect x="585" y="905" width="290" height="100"/><rect x="960" y="905" width="405" height="100"/><polygon points="982,905 1098,905 1439,1393 1361,1447"/></svg><span>ROSA FRANÇA</span></a>
+  <a class="volta" href="./">Todos os projetos em 3D</a>
+</header>
+<main>
+  <div id="cena">
+    <div id="load">Montando o ambiente em 3D…</div>
+    <div class="vistas" id="vistas" role="group" aria-label="Vistas"></div>
+    <div id="balao"></div>
+    <div class="dica" id="dica">Arraste para girar · role ou pince para aproximar · clique nos pontos dourados</div>
+  </div>
+  <aside>
+    <div>
+      <small>Projeto entregue · Escritório</small>
+      <h1>Escritório com estante iluminada</h1>
+      <p>Estante em laca off-white com prateleiras iluminadas, cantinho do café com portas em palhinha e bancada de trabalho em madeira. Gire e abra as portas para ver por dentro.</p>
+    </div>
+    <div class="foto">
+      <img alt="Foto real do projeto escritório com estante iluminada entregue pela Rosa França" src="fotos/projeto-02.webp" width="110" height="138">
+      <small>Foto do projeto entregue. O 3D ao lado foi montado a partir dela.</small>
+    </div>
+    <button class="tog" id="portas" aria-pressed="false"><span>Abrir portas e gavetas</span><span aria-hidden="true">↔</span></button>
+    <div id="bl-cor">
+      <h2 id="h-cor">Cor dos armários</h2>
+      <div class="sw" id="sw-cor" role="group" aria-labelledby="h-cor"></div>
+      <div class="nome" id="n-cor"></div>
+    </div>
+    <div id="bl-mad">
+      <h2 id="h-mad">Tom da madeira</h2>
+      <div class="sw" id="sw-mad" role="group" aria-labelledby="h-mad"></div>
+      <div class="nome" id="n-mad"></div>
+    </div>
+    <a class="cta" href="https://wa.me/5511920626631?text=Ol%C3%A1!%20Vi%20o%20projeto%20%22Escrit%C3%B3rio%20com%20estante%20iluminada%22%20em%203D%20no%20site%20e%20quero%20um%20projeto%20assim." target="_blank" rel="noopener">Quero um projeto assim</a>
+    <nav class="nav" aria-label="Outros projetos"><a href="projeto-01.html">← Cozinha verde sálvia</a><a href="projeto-03.html">Living integrado →</a></nav>
+    <p class="nota">Modelo 3D ilustrativo, montado a partir da foto do projeto. Medidas e acabamentos são aproximados. O seu projeto é desenhado em 3D sob medida antes da aprovação.</p>
+  </aside>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<script type="module">
+import {iniciar} from './motor.js';
+import C from './cenas/showroom.js';
+iniciar(Object.assign({}, C, {vista0: 1}));
+</script>
+</body>
+</html>

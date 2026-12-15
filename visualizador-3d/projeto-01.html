@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cozinha verde sálvia em 3D</title>
+<meta name="claude:search" content="Visualizador 3D interativo de uma cozinha planejada linear com armários verde sálvia, aéreos em madeira, bancada e frontão em mármore branco. O visitante gira, aproxima, abre portas e gavetas e troca a cor dos armários e o tom da madeira, ao lado da foto real do projeto. Parecido com um render de projeto de marcenaria ou um tour 3D de ambiente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Karla:wght@400;500&display=swap">
+<style>
+.nav{display:flex;justify-content:space-between;gap:10px;font-size:14px}.nav a{color:var(--brown);text-decoration:none;border-bottom:1px solid var(--gold)}
+:root{color-scheme:light;--ink:#241C16;--ink2:#2F2620;--brown:#4E3F33;--soft:#6E5B4C;--gold:#B08D57;--goldhi:#E3CE9B;--paper:#EAE6DE;--paper2:#E1DCD2;--paper3:#F2EFE9;--line:rgba(78,63,51,.2);--fd:"Jost","Futura","Century Gothic",sans-serif;--fb:"Karla","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--brown);font:16px/1.55 var(--fb);overflow-x:clip;-webkit-font-smoothing:antialiased}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px;height:58px;background:var(--ink);color:var(--paper3)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--paper3);text-decoration:none;font:400 15px var(--fd);letter-spacing:.18em}
+.brand svg{width:22px;height:24px;color:var(--gold)}
+header a.volta{color:var(--goldhi);font-size:14px;text-decoration:none}
+main{display:grid;grid-template-columns:minmax(0,1fr) 360px;height:calc(100vh - 58px);min-height:560px}
+#cena{position:relative;overflow:hidden;background:var(--paper2);touch-action:none}
+#cena canvas{display:block;width:100%;height:100%;outline:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;font:400 18px var(--fd);color:var(--soft);pointer-events:none}
+.dica{position:absolute;left:16px;bottom:16px;background:rgba(36,28,22,.82);color:var(--paper3);font-size:13px;padding:8px 12px;border-radius:2px;pointer-events:none;transition:opacity .6s}
+.vistas{position:absolute;z-index:3;left:16px;top:16px;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 32px)}
+.vistas button,.tog{font:500 14px var(--fb);min-height:40px;padding:0 14px;border:1px solid var(--line);background:rgba(242,239,233,.92);color:var(--brown);border-radius:2px;cursor:pointer}
+.vistas button[aria-pressed=true]{background:var(--ink);color:var(--paper3);border-color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.hs{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:2px solid #fff;background:var(--gold);color:#fff;font:500 15px var(--fd);cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25);display:grid;place-items:center;padding:0}
+.hs::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(176,141,87,.7);animation:pulso 2.2s infinite}
+@keyframes pulso{from{transform:scale(.8);opacity:1}to{transform:scale(1.5);opacity:0}}
+#balao{position:absolute;max-width:240px;background:var(--paper3);color:var(--ink);font-size:14px;line-height:1.4;padding:10px 12px;border-radius:2px;box-shadow:0 8px 28px rgba(36,28,22,.2);pointer-events:none;opacity:0;transition:opacity .25s}
+aside{background:var(--paper3);border-left:1px solid var(--line);overflow-y:auto;padding:24px 22px 28px;display:flex;flex-direction:column;gap:20px}
+aside small{display:block;color:var(--soft);font-size:13px}
+h1{font:300 34px/1.08 var(--fd);color:var(--ink);margin:4px 0 8px}
+p{margin:0}
+h2{font:500 15px var(--fd);color:var(--ink);margin:0 0 10px;letter-spacing:.02em}
+.foto{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center}
+.foto img{width:110px;height:138px;object-fit:cover;border-radius:2px}
+.sw{display:flex;flex-wrap:wrap;gap:10px}
+.sw button{width:44px;height:44px;border-radius:50%;border:2px solid var(--paper3);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--gold)}
+.nome{font-size:14px;color:var(--soft);margin-top:6px;min-height:20px}
+.tog{width:100%;display:flex;align-items:center;justify-content:space-between;min-height:46px}
+.tog[aria-pressed=true]{background:var(--ink);color:var(--paper3)}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;background:#1f7a4d;color:#fff;text-decoration:none;font:500 16px var(--fb);border-radius:2px}
+.cta:hover{background:#196a42}
+.nota{font-size:13px;color:var(--soft);border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:860px){.vistas button{min-height:36px;padding:0 10px;font-size:13px}.dica{right:16px}main{grid-template-columns:1fr;height:auto}#cena{height:68vh;min-height:420px}aside{border-left:0;border-top:1px solid var(--line)}h1{font-size:30px}}
+@media(prefers-reduced-motion:reduce){.hs::after{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="https://www.rosafrancaplanejados.com.br/" aria-label="Rosa França, página inicial"><svg viewBox="490 435 969 1015" fill="currentColor" aria-hidden="true"><rect x="490" y="435" width="95" height="1015"/><rect x="490" y="435" width="875" height="95"/><rect x="1270" y="435" width="95" height="570"/><rect x="585" y="905" width="290" height="100"/><rect x="960" y="905" width="405" height="100"/><polygon points="982,905 1098,905 1439,1393 1361,1447"/></svg><span>ROSA FRANÇA</span></a>
+  <a class="volta" href="./">Todos os projetos em 3D</a>
+</header>
+<main>
+  <div id="cena">
+    <div id="load">Montando o ambiente em 3D…</div>
+    <div class="vistas" role="group" aria-label="Vistas">
+      <button id="v-geral" aria-pressed="true">Visão geral</button>
+      <button id="v-bancada" aria-pressed="false">Bancada</button>
+      <button id="v-torre" aria-pressed="false">Torre</button>
+      <button id="v-lado" aria-pressed="false">Lateral</button>
+      <button id="v-cima" aria-pressed="false">De cima</button>
+    </div>
+    <div id="balao"></div>
+    <div class="dica" id="dica">Arraste para girar · role ou pince para aproximar · clique nos pontos dourados</div>
+  </div>
+  <aside>
+    <div>
+      <small>Projeto entregue · Cozinha planejada</small>
+      <h1>Cozinha verde sálvia com mármore</h1>
+      <p>Cozinha linear com torre de lava e seca, cristaleira de vidro, aéreos em madeira com puxador bolinha e armários até o teto. Gire, aproxime e abra as portas para ver por dentro.</p>
+    </div>
+    <div class="foto">
+      <img alt="Foto real da cozinha verde sálvia entregue pela Rosa França" src="data:image/webp;base64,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">
+      <small>Foto do projeto entregue. O 3D ao lado foi montado a partir dela.</small>
+    </div>
+    <button class="tog" id="portas" aria-pressed="false"><span>Abrir portas e gavetas</span><span aria-hidden="true">↔</span></button>
+    <div>
+      <h2>Cor dos armários</h2>
+      <div class="sw" id="sw-cor" role="group" aria-label="Cor dos armários"></div>
+      <div class="nome" id="n-cor"></div>
+    </div>
+    <div>
+      <h2>Tom da madeira</h2>
+      <div class="sw" id="sw-mad" role="group" aria-label="Tom da madeira"></div>
+      <div class="nome" id="n-mad"></div>
+    </div>
+    <a class="cta" href="https://wa.me/5511920626631?text=Ol%C3%A1!%20Vi%20a%20cozinha%20verde%20s%C3%A1lvia%20em%203D%20no%20site%20e%20quero%20um%20projeto%20assim." target="_blank" rel="noopener">Quero um projeto assim</a>
+    <nav class="nav" aria-label="Outros projetos"><a href="projeto-18.html">← Dormitório de casal</a><a href="projeto-02.html">Escritório com estante iluminada →</a></nav>
+    <p class="nota">Modelo 3D ilustrativo, montado a partir da foto do projeto. Medidas e acabamentos são aproximados. O seu projeto é desenhado em 3D sob medida antes da aprovação.</p>
+  </aside>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {RectAreaLightUniformsLib} from 'three/addons/lights/RectAreaLightUniformsLib.js';
+{
+const wrap=document.getElementById('cena');
+const movel=matchMedia('(max-width:860px),(pointer:coarse)').matches;
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+const DPR=Math.min(devicePixelRatio,movel?1.5:1.75);
+renderer.setPixelRatio(DPR);
+renderer.toneMapping=THREE.NeutralToneMapping;renderer.toneMappingExposure=.95;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
+wrap.prepend(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color('#E1DCD2');
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;scene.environmentIntensity=.45;
+const camera=new THREE.PerspectiveCamera(42,1,0.05,60);
+camera.position.set(2.2,1.7,5.6);
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.target.set(2.0,1.25,.3);controls.enableDamping=true;controls.dampingFactor=0.08;
+controls.minDistance=1.0;controls.maxDistance=8;controls.maxPolarAngle=1.53;controls.minAzimuthAngle=-1.25;controls.maxAzimuthAngle=1.25;
+const ANI=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+
+// ---------- texturas (arquivos leves .webp, carregados em paralelo) ----------
+const man=new THREE.LoadingManager();const ld=document.getElementById('load');
+man.onProgress=(u,i,n)=>{if(ld)ld.textContent=`Carregando acabamentos ${Math.round(i/n*100)}%`};
+man.onLoad=()=>{ld&&ld.remove();bake();pedir()};
+const TL=new THREE.TextureLoader(man);
+const tex=(f,cor=true)=>{const t=TL.load('tex/'+f,()=>pedir());if(cor)t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=ANI;return t};
+const tMad=tex('madeira.webp'),tMadB=tex('madeira-relevo.webp',false),tMar=tex('marmore.webp'),tPiso=tex('piso.webp'),tPisoB=tex('piso-relevo.webp',false),tPar=tex('parede-relevo.webp',false);
+tMar.offset.x=-1.75/3.2;
+let seed=7;const rnd=(a,b)=>{seed=(seed*16807)%2147483647;return a+(seed/2147483647)*(b-a)};
+function tela(w,h,f){const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);return c}
+// sombra de contato (degradê) para assentar os móveis no piso
+const cSom=tela(16,256,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'rgba(0,0,0,.55)');gr.addColorStop(.35,'rgba(0,0,0,.18)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,w,h)});
+const tSom=new THREE.CanvasTexture(cSom);
+
+// ---------- materiais ----------
+const std=o=>new THREE.MeshStandardMaterial(o);
+const M={
+  laca:std({color:'#7d9a7f',roughness:.45,metalness:0,envMapIntensity:.8}),
+  mad:std({map:tMad,bumpMap:tMadB,bumpScale:.6,roughnessMap:tMadB,color:'#dba97b',roughness:.75}),
+  madP:std({map:tMad,bumpMap:tMadB,bumpScale:.6,color:'#e2ae80',roughness:.7}),
+  creme:std({color:'#ece6da',roughness:.38}),
+  branco:std({color:'#f4f2ee',roughness:.55}),
+  dentro:std({color:'#e7e2d9',roughness:.8}),
+  marm:new THREE.MeshPhysicalMaterial({map:tMar,roughness:.22,clearcoat:.6,clearcoatRoughness:.12}),
+  parede:std({color:'#ebe6de',roughness:.95,bumpMap:tPar,bumpScale:.4}),
+  piso:std({map:tPiso,bumpMap:tPisoB,bumpScale:.35,roughness:.5,color:'#f4efe9'}),
+  inox:std({color:'#aeb2b6',metalness:.9,roughness:.34,envMapIntensity:.8}),
+  inoxEsc:std({color:'#7d8085',metalness:.9,roughness:.42}),
+  preto:std({color:'#0d0d0f',metalness:.1,roughness:.06}),
+  pretoFosco:std({color:'#19191b',roughness:.55}),
+  porta:std({color:'#202a38',roughness:.5}),
+  vidro:std({color:'#e4eeeb',transparent:true,opacity:.18,roughness:.03,metalness:.1,depthWrite:false}),
+  led:new THREE.MeshBasicMaterial({color:'#fff1d6'}),
+  laranja:std({color:'#e0541f',roughness:.3,side:THREE.DoubleSide}),
+  verde:std({color:'#4f7d3c',roughness:.8}),
+  rosa:std({color:'#f2a5b4',roughness:.8}),
+};
+// tamanho real de cada textura em metros: o veio e o mármore ficam contínuos entre peças
+const TILE=new Map([[M.mad,[.7,1.4]],[M.madP,[.7,1.4]],[M.marm,[3.2,1.6]],[M.piso,[2.4,2.4]],[M.parede,[1.2,1.2]]]);
+function uvMundo(geo,ox,oy,oz,su,sv){const p=geo.attributes.position,n=geo.attributes.normal,uv=geo.attributes.uv;for(let i=0;i<p.count;i++){const x=p.getX(i)+ox,y=p.getY(i)+oy,z=p.getZ(i)+oz,ax=Math.abs(n.getX(i)),ay=Math.abs(n.getY(i)),az=Math.abs(n.getZ(i));let u,v;if(ay>=ax&&ay>=az){u=x;v=z}else if(ax>=az){u=z;v=y}else{u=x;v=y}uv.setXY(i,u/su,v/sv)}uv.needsUpdate=true}
+
+const sombra=m=>{m.castShadow=m.receiveShadow=true;return m};
+// bx: caixa por extremos; r>0 = cantos arredondados (portas, frentes, bancada)
+function bx(x0,x1,y0,y1,z0,z1,mat,par=scene,r=0){const w=x1-x0,h=y1-y0,d=z1-z0;const geo=r&&Math.min(w,h,d)>2.2*r?new RoundedBoxGeometry(w,h,d,2,r):new THREE.BoxGeometry(w,h,d);const t=TILE.get(mat);const cx=(x0+x1)/2,cy=(y0+y1)/2,cz=(z0+z1)/2;if(t){const o=par===scene?[cx,cy,cz]:[cx+par.position.x,cy+par.position.y,cz+par.position.z];uvMundo(geo,o[0],o[1],o[2],t[0],t[1])}const m=sombra(new THREE.Mesh(geo,mat));m.position.set(cx,cy,cz);par.add(m);return m}
+function cil(r,h,mat,x,y,z,par=scene,seg=32){const m=sombra(new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,seg),mat));m.position.set(x,y,z);par.add(m);return m}
+
+// ---------- ambiente ----------
+const gP=new THREE.PlaneGeometry(9,7);gP.rotateX(-Math.PI/2);uvMundo(gP,1.2,0,3.2,2.4,2.4);const chao=new THREE.Mesh(gP,M.piso);chao.position.set(1.2,-.004,3.2);chao.receiveShadow=true;scene.add(chao);
+bx(-2.4,4.75,0,2.7,-.06,0,M.parede);
+bx(-2.4,0,0,2.7,-.03,.001,M.madP);
+for(let x=-2.4;x<0;x+=.6)bx(x,x+.004,0,2.7,.001,.003,M.pretoFosco);
+bx(-1.45,-.55,0,2.12,0,.012,M.porta,scene,.003);
+bx(-1.5,-.5,2.12,2.17,0,.02,M.madP);bx(-1.5,-1.45,0,2.12,0,.02,M.madP);bx(-.55,-.5,0,2.12,0,.02,M.madP);
+cil(.012,.16,M.inox,-.62,1.05,.04).rotation.x=Math.PI/2;
+bx(-2.4,4.75,2.62,2.7,0,.05,M.branco);
+bx(-2.4,-1.5,0,.07,0,.012,M.branco);bx(-.5,4.75,0,.07,0,.012,M.branco);
+const contato=(x0,x1,z0,prof)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(x1-x0,prof),new THREE.MeshBasicMaterial({map:tSom,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set((x0+x1)/2,-.002,z0+prof/2);m.renderOrder=1;scene.add(m)};
+
+const anim=[];
+function caixa(x0,x1,y0,y1,z0,z1,prat=[],o={}){const e=.018,L=o.lado||M.laca;bx(x0,x0+e,y0,y1,z0,z1,L);bx(x1-e,x1,y0,y1,z0,z1,L);bx(x0,x1,y0,y0+e,z0,z1,o.base||M.dentro);if(o.topo!==false)bx(x0,x1,y1-e,y1,z0,z1,M.dentro);(o.div||[]).forEach(x=>bx(x-e/2,x+e/2,y0+e,y1-e,z0+.01,z1,M.dentro));bx(x0,x1,y0,y1,z0,z0+.01,M.dentro);prat.forEach(y=>bx(x0+e,x1-e,y,y+.018,z0+.01,z1-.02,M.dentro,scene,.002))}
+const R=.0035,F=.0025; // raio da borda e meia-fresta
+function porta(x0,x1,y0,y1,z,mat,o={}){const p=new THREE.Group(),L=o.hinge==='r'?x1:x0;p.position.set(L,o.basc?y1:0,z);scene.add(p);const a=x0-L+F,b=x1-L-F,dy=o.basc?-y1:0;y0+=dy;y1+=dy;
+  if(o.vidro){const f=.04;[[a,a+f,y0,y1],[b-f,b,y0,y1],[a,b,y0,y0+f],[a,b,y1-f,y1]].forEach(r=>bx(r[0],r[1],r[2]+F,r[3]-F,0,.02,mat,p,R));const g=new THREE.Mesh(new THREE.PlaneGeometry(b-a-2*f,y1-y0-2*f),M.vidro);g.position.set((a+b)/2,(y0+y1)/2,.01);p.add(g)}
+  else if(o.shaker){const f=.06;bx(a+.01,b-.01,y0+.01,y1-.01,0,.01,mat,p);[[a,a+f,y0+F,y1-F],[b-f,b,y0+F,y1-F],[a+f,b-f,y0+F,y0+f],[a+f,b-f,y1-f,y1-F]].forEach(r=>bx(r[0],r[1],r[2],r[3],0,.02,mat,p,R))}
+  else bx(a,b,y0+F,y1-F,0,.018,mat,p,R);
+  if(o.cava)bx(a,b,y1-.032,y1-F,.018,.03,M.mad,p,.002);
+  if(o.cavaV){const xx=o.hinge==='r'?a:b;bx(o.hinge==='r'?xx:xx-.03,o.hinge==='r'?xx+.03:xx,y0+.02,y1-.02,.018,.03,M.mad,p,.002)}
+  if(o.bola){const k=sombra(new THREE.Mesh(new THREE.SphereGeometry(.016,20,14),M.pretoFosco));k.position.set(a+o.bolaX,y0+.06,.036);p.add(k);cil(.005,.012,M.pretoFosco,a+o.bolaX,y0+.06,.024,p,10).rotation.x=Math.PI/2}
+  anim.push(o.basc?{o:p,eixo:'x',v:-1.3}:{o:p,eixo:'y',v:(o.hinge==='r'?1:-1)*1.5});return p}
+function gaveta(x0,x1,y0,y1,z,o={}){const p=new THREE.Group();p.position.z=z;scene.add(p);bx(x0+F,x1-F,y0+F,y1-F,0,.018,M.laca,p,R);if(o.cava!==false)bx(x0+F,x1-F,y1-.032,y1-F,.018,.03,M.mad,p,.002);const fd=.45,e=.012,yt=o.topoCx||y1-.06;bx(x0+.03,x0+.03+e,y0+.03,yt,-fd,0,M.dentro,p);bx(x1-.03-e,x1-.03,y0+.03,yt,-fd,0,M.dentro,p);bx(x0+.03,x1-.03,y0+.03,y0+.03+e,-fd,0,M.dentro,p);bx(x0+.03,x1-.03,y0+.03,yt,-fd,-fd+e,M.dentro,p);anim.push({o:p,eixo:'z',v:.42,z0:z});return p}
+
+const D=.6,Z=D-.018,TOP=.9;
+// A: balcão baixo à esquerda
+caixa(0,.55,0,TOP-.03,0,Z,[.42]);porta(0,.55,0,TOP-.03,Z,M.laca,{hinge:'l',cava:true});
+// B: torre lava e seca + cristaleira
+caixa(.55,1.2,0,2.4,0,Z,[1.38,1.75,2.06]);
+porta(.55,1.2,0,.5,Z,M.laca,{hinge:'l',cava:true});
+const lav=new THREE.Group();lav.position.set(.875,.93,.3);scene.add(lav);bx(-.29,.29,-.42,.42,-.28,.26,M.pretoFosco,lav,.01);
+const ar=sombra(new THREE.Mesh(new THREE.TorusGeometry(.17,.025,20,64),M.inox));ar.position.set(0,-.03,.27);lav.add(ar);
+const vj=new THREE.Mesh(new THREE.CircleGeometry(.16,48),M.preto);vj.position.set(0,-.03,.266);lav.add(vj);bx(-.27,.27,.3,.4,.26,.27,M.inoxEsc,lav);
+cil(.025,.012,M.inox,.18,.35,.275,lav,24).rotation.x=Math.PI/2;
+bx(.55+F,1.2-F,1.36,1.44,Z,Z+.018,M.laca,scene,R);
+porta(.55,.875,1.44,2.4,Z,M.laca,{hinge:'l',vidro:true});porta(.875,1.2,1.44,2.4,Z,M.laca,{hinge:'r',vidro:true});
+const tac=new THREE.MeshPhysicalMaterial({color:'#ffffff',transparent:true,opacity:.3,roughness:.04,clearcoat:1});
+[[.7,1.768,.07],[.82,1.768,.1],[.98,1.768,.06],[1.08,1.768,.08],[.72,2.078,.09],[.9,2.078,.06],[1.05,2.078,.11]].forEach(([x,y,h])=>cil(.035,h,tac,x,y+h/2,.3,scene,24));
+bx(.58,1.17,2.37,2.38,.05,.5,M.led);const pl=new THREE.PointLight('#ffd49a',.5,1.6,2);pl.position.set(.875,2.2,.35);scene.add(pl);
+// C: coluna alta (despensa)
+caixa(1.2,1.8,0,2.4,0,Z,[.5,.9,1.3,1.7,2.05]);porta(1.2,1.8,0,2.4,Z,M.laca,{hinge:'r',cavaV:true});
+[[1.3,.52,.12,'#c9a36a'],[1.45,.52,.18,'#7d5a3c'],[1.62,.92,.16,'#d8d0c0'],[1.35,1.32,.1,'#b85c38'],[1.6,1.32,.14,'#efe9dd'],[1.4,1.72,.2,'#a9b89a']].forEach(([x,y,h,c])=>bx(x-.06,x+.06,y,y+h,.2,.4,std({color:c,roughness:.7}),scene,.004));
+// D: forno + cooktop
+caixa(1.8,2.5,0,TOP-.03,0,Z);
+bx(1.83,2.47,.14,.72,Z-.04,Z+.012,M.preto,scene,.004);bx(1.85,2.45,.62,.71,Z+.012,Z+.014,M.pretoFosco);cil(.009,.54,M.inox,2.15,.66,Z+.04,scene,16).rotation.z=Math.PI/2;cil(.006,.03,M.inox,1.9,.66,Z+.026,scene,8).rotation.x=Math.PI/2;cil(.006,.03,M.inox,2.4,.66,Z+.026,scene,8).rotation.x=Math.PI/2;
+gaveta(1.8,2.5,.72,TOP-.03,Z);gaveta(1.8,2.5,0,.14,Z,{cava:false});
+// E: micro-ondas
+caixa(2.5,3.1,0,TOP-.03,0,Z);bx(2.53,3.07,.52,.85,Z-.04,Z+.012,M.preto,scene,.004);bx(2.56,2.88,.56,.81,Z+.012,Z+.014,std({color:'#2b2d30',metalness:.6,roughness:.25}));bx(2.95,3.04,.6,.78,Z+.012,Z+.013,M.pretoFosco);
+porta(2.5,3.1,0,.52,Z,M.laca,{hinge:'l',cava:true});
+// F: gavetas sob a cuba
+caixa(3.1,3.8,0,TOP-.03,0,Z,[],{topo:false});gaveta(3.1,3.8,.44,TOP-.03,Z,{topoCx:.64});gaveta(3.1,3.8,0,.44,Z);
+// G: lava-louças
+bx(3.8+F,4.4-F,.0,TOP-.035,0,Z+.018,M.inox,scene,.004);bx(3.82,4.38,.76,.855,Z+.018,Z+.022,M.pretoFosco);cil(.008,.44,M.inox,4.1,.71,Z+.045,scene,16).rotation.z=Math.PI/2;
+bx(4.4,4.42,0,TOP,0,D,M.laca);
+contato(0,4.42,D,.35);
+// bancada com recorte da cuba, e frontão
+const B0=TOP-.03,RB=.004,SX0=3.2,SX1=3.72,SZ0=.12,SZ1=.5;
+bx(-.01,.56,B0,TOP,0,D+.02,M.marm,scene,RB);
+bx(1.8,SX0,B0,TOP,0,D+.02,M.marm);bx(SX1,4.42,B0,TOP,0,D+.02,M.marm);
+bx(SX0,SX1,B0,TOP,0,SZ0,M.marm);bx(SX0,SX1,B0,TOP,SZ1,D+.02,M.marm);
+bx(1.8,4.42,TOP,1.55,0,.02,M.marm);
+// cuba embutida
+const fu=TOP-.2,ce=.012,cub=std({color:'#2c2f33',metalness:.3,roughness:.45,envMapIntensity:.4});bx(SX0,SX1,fu,fu+ce,SZ0,SZ1,cub);bx(SX0,SX0+ce,fu,B0,SZ0,SZ1,cub);bx(SX1-ce,SX1,fu,B0,SZ0,SZ1,cub);bx(SX0,SX1,fu,B0,SZ0,SZ0+ce,cub);bx(SX0,SX1,fu,B0,SZ1-ce,SZ1,cub);
+cil(.025,.004,M.inoxEsc,3.46,fu+ce+.002,.31,scene,24);
+// cooktop e panela
+bx(1.86,2.44,TOP,TOP+.006,.08,.56,M.preto,scene,.002);[[1.99,.2],[2.31,.2],[1.99,.44],[2.31,.44]].forEach(([x,z])=>{const t=new THREE.Mesh(new THREE.TorusGeometry(.07,.002,6,48),std({color:'#3b3b3e',roughness:.4}));t.rotation.x=Math.PI/2;t.position.set(x,TOP+.007,z);scene.add(t)});
+const pan=new THREE.LatheGeometry([[0,0],[.105,0],[.112,.01],[.112,.1],[.116,.104],[.116,.108]].map(p=>new THREE.Vector2(p[0],p[1])),40);const pn=sombra(new THREE.Mesh(pan,M.laranja));pn.position.set(2.06,TOP+.006,.4);scene.add(pn);
+const tampa=sombra(new THREE.Mesh(new THREE.LatheGeometry([[.001,.042],[.03,.04],[.07,.03],[.1,.016],[.117,.004],[.118,-.003],[.109,-.004]].map(p=>new THREE.Vector2(p[0],p[1])),48),M.laranja));tampa.position.set(2.06,TOP+.116,.4);scene.add(tampa);cil(.018,.022,M.pretoFosco,2.06,TOP+.168,.4,scene,20);
+// torneira gourmet
+cil(.022,.06,M.inox,3.46,TOP+.03,.08);cil(.011,.32,M.inox,3.46,TOP+.22,.08,scene,20);
+const curva=new THREE.CatmullRomCurve3([[3.46,TOP+.38,.08],[3.46,TOP+.46,.1],[3.46,TOP+.47,.17],[3.46,TOP+.42,.24],[3.46,TOP+.32,.26]].map(p=>new THREE.Vector3(...p)));
+scene.add(sombra(new THREE.Mesh(new THREE.TubeGeometry(curva,40,.011,14),M.inox)));cil(.016,.07,M.inox,3.46,TOP+.29,.26,scene,20);
+for(let i=0;i<10;i++){const t=new THREE.Mesh(new THREE.TorusGeometry(.0145,.003,6,18),M.inox);t.rotation.x=Math.PI/2;t.position.set(3.46,TOP+.24+i*.013,.08);scene.add(t)}
+// tábua de corte encostada no frontão, cúpula de vidro e pote
+const tab=bx(2.62,2.92,TOP,TOP+.42,0,.022,M.madP,scene,.008);tab.position.z=.06;tab.rotation.x=-.12;
+const vidroP=new THREE.MeshPhysicalMaterial({color:'#ffffff',transparent:true,opacity:.14,roughness:.02,clearcoat:1,envMapIntensity:1,depthWrite:false});
+cil(.12,.012,vidroP,2.72,TOP+.006,.36,scene,40);cil(.015,.07,vidroP,2.72,TOP+.045,.36,scene,16);
+const cup=new THREE.Mesh(new THREE.SphereGeometry(.11,32,16,0,6.3,0,1.57),vidroP);cup.position.set(2.72,TOP+.08,.36);cup.scale.y=1.1;scene.add(cup);
+const pote=new THREE.Mesh(new THREE.LatheGeometry([[0,0],[.05,0],[.055,.03],[.05,.16],[.03,.2],[.03,.22],[.04,.23]].map(p=>new THREE.Vector2(p[0],p[1])),32),vidroP);pote.position.set(2.88,TOP,.2);scene.add(pote);
+// vaso com flores
+cil(.05,.1,M.pretoFosco,3.05,TOP+.05,.18,scene,24);for(let i=0;i<10;i++){const s=sombra(new THREE.Mesh(new THREE.IcosahedronGeometry(rnd(.025,.045),2),i%3?M.verde:M.rosa));s.position.set(3.05+rnd(-.08,.08),TOP+rnd(.13,.25),.18+rnd(-.06,.06));scene.add(s)}
+// aéreos em madeira (basculantes)
+const U0=1.55,U1=2.0,UD=.35,UZ=UD-.02;
+caixa(1.8,4.42,U0,U1,0,UZ,[1.77],{lado:M.mad,base:M.mad,div:[2.455,3.11,3.765]});
+bx(1.86,2.46,U0-.035,U0,0,UZ,std({color:'#c8c9cb',metalness:.85,roughness:.3}),scene,.003);
+const ux=[1.8,2.455,3.11,3.765,4.42];for(let i=0;i<4;i++)porta(ux[i],ux[i+1],U0,U1,UZ,M.mad,{shaker:true,bola:true,basc:true,bolaX:(ux[i+1]-ux[i])*.82});
+bx(1.82,4.4,U0-.004,U0,UZ-.04,UZ-.025,M.led);
+// filete branco e armários creme até o teto
+bx(1.8,4.42,U1,U1+.03,0,UD+.01,M.branco,scene,.003);
+caixa(1.8,4.42,U1+.03,2.62,0,UZ,[2.33],{lado:M.creme,div:[2.455,3.11,3.765]});
+for(let i=0;i<4;i++)porta(ux[i],ux[i+1],U1+.03,2.62,UZ,M.creme,{hinge:'l'});
+bx(.55,1.8,2.4,2.62,0,Z,M.creme);
+bx(.55,1.8,2.62,2.7,0,Z+.02,M.branco);bx(1.8,4.42,2.62,2.7,0,UD+.02,M.branco);
+bx(0,.55,0,.02,0,Z,M.pretoFosco);
+
+// ---------- luzes ----------
+RectAreaLightUniformsLib.init();
+scene.add(new THREE.HemisphereLight('#fffaf2','#8a7a66',.25));
+const sol=new THREE.DirectionalLight('#fff0dc',1.3);sol.position.set(4.5,6,6);sol.target.position.set(1.8,1,0);scene.add(sol,sol.target);
+sol.castShadow=true;sol.shadow.mapSize.set(movel?1024:2048,movel?1024:2048);Object.assign(sol.shadow.camera,{left:-3,right:5,top:3.2,bottom:-1.5,near:2,far:16});sol.shadow.bias=-.0003;sol.shadow.normalBias=.015;sol.shadow.radius=4;
+const fill=new THREE.DirectionalLight('#e8eef5',.3);fill.position.set(-3,3,5);scene.add(fill);
+const ledL=new THREE.RectAreaLight('#ffd8a0',9,2.55,.03);ledL.position.set(3.11,U0-.01,UZ-.06);ledL.rotation.x=-Math.PI/2;scene.add(ledL);
+
+// ---------- render sob demanda ----------
+let sujo=true,quieto=0,aoFeito=false;const pedir=()=>{sujo=true;aoFeito=false;quieto=0};
+// iluminação de ambiente real (HDR de apartamento) para reflexos no mármore, inox e laca
+new THREE.ImageLoader(man).load('tex/interior-hdr.png',img=>{const w=img.width,h=img.height/2,c=document.createElement('canvas');c.width=w;c.height=h*2;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0);const d=g.getImageData(0,0,w,h*2).data,o=new Uint16Array(w*h*4),hf=THREE.DataUtils.toHalfFloat;
+  for(let i=0,n=w*h;i<n;i++){const k=2**(d[(n+i)*4]-128)/255;o[i*4]=hf(d[i*4]*k);o[i*4+1]=hf(d[i*4+1]*k);o[i*4+2]=hf(d[i*4+2]*k);o[i*4+3]=hf(1)}
+  const t=new THREE.DataTexture(o,w,h,THREE.RGBAFormat,THREE.HalfFloatType);t.flipY=true;t.magFilter=t.minFilter=THREE.LinearFilter;t.needsUpdate=true;t.mapping=THREE.EquirectangularReflectionMapping;scene.environment=pmrem.fromEquirectangular(t).texture;scene.environmentIntensity=.75;t.dispose();pmrem.dispose();pedir()});
+
+function bake(){renderer.shadowMap.needsUpdate=true}
+let alvo=0,prog=0;
+function aplica(){const e=prog<.5?2*prog*prog:1-((-2*prog+2)**2)/2;anim.forEach(a=>{if(a.eixo==='z')a.o.position.z=a.z0+a.v*e;else a.o.rotation[a.eixo]=a.v*e})}
+const btP=document.getElementById('portas');
+btP.addEventListener('click',()=>{alvo=alvo?0:1;btP.setAttribute('aria-pressed',alvo?'true':'false');btP.firstElementChild.textContent=alvo?'Fechar portas e gavetas':'Abrir portas e gavetas';pedir()});
+
+const CORES=[['Verde sálvia (original)','#7d9a7f'],['Azul petróleo','#36586a'],['Off-white','#e9e4d9'],['Grafite','#4b4b4e'],['Terracota','#b56d4f'],['Fendi','#b9ab98']];
+const MADS=[['Freijó (original)','#c08d5f','#dba97b'],['Carvalho claro','#dcbc94','#f2d6b2'],['Nogueira','#8c5d3f','#b98a68'],['Louro preto','#6b4a36','#8f6a55']];
+function swatches(id,nomeId,lista,fn){const el=document.getElementById(id),nm=document.getElementById(nomeId);el.innerHTML=lista.map((c,i)=>`<button aria-label="${c[0]}" aria-pressed="${i?'false':'true'}" style="background:${c[1]}"></button>`).join('');nm.textContent=lista[0][0];[...el.children].forEach((b,i)=>b.addEventListener('click',()=>{[...el.children].forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');nm.textContent=lista[i][0];fn(lista[i][1],i);pedir()}))}
+swatches('sw-cor','n-cor',CORES,c=>M.laca.color.set(c));
+swatches('sw-mad','n-mad',MADS,(c,i)=>M.mad.color.set(MADS[i][2]));
+
+const V={geral:[[2.2,1.7,5.6],[2.0,1.25,.3]],bancada:[[3.0,1.45,2.5],[3.0,1.1,.2]],torre:[[.9,1.45,2.3],[.9,1.3,.3]],lado:[[4.6,1.6,2.9],[1.9,1.15,.3]],cima:[[2.2,4.4,3.4],[2.1,.7,.4]]};
+let voo=null;
+function voar(k){const [p,t]=V[k];voo={t:0,p0:camera.position.clone(),t0:controls.target.clone(),p1:new THREE.Vector3(...p),t1:new THREE.Vector3(...t)};document.querySelectorAll('.vistas button').forEach(b=>b.setAttribute('aria-pressed',b.id==='v-'+k?'true':'false'));pedir()}
+Object.keys(V).forEach(k=>document.getElementById('v-'+k).addEventListener('click',()=>voar(k)));
+controls.addEventListener('start',()=>{voo=null;document.getElementById('dica').style.opacity=0});
+controls.addEventListener('change',pedir);
+
+const HS=[[3.45,TOP+.02,.56,'Bancada e frontão em mármore branco, peça contínua até os aéreos','bancada'],[.875,.93,.62,'Torre com nicho sob medida para a lava e seca','torre'],[.875,1.9,.62,'Cristaleira com portas de vidro e luz embutida','torre'],[3.1,1.62,.36,'Aéreos em madeira com portas basculantes, puxador bolinha e LED embaixo','bancada'],[3.1,2.32,.36,'Armários até o teto: nenhum vão perdido','geral'],[2.8,.4,.62,'Forno, micro-ondas e lava-louças embutidos, com puxador cava em madeira','bancada']];
+const balao=document.getElementById('balao');let ativo=-1;
+const hsEls=HS.map((h,i)=>{const b=document.createElement('button');b.className='hs';b.textContent='+';b.setAttribute('aria-label',h[3]);b.addEventListener('click',()=>{ativo=ativo===i?-1:i;balao.textContent=h[3];balao.style.opacity=ativo===i?1:0;if(ativo===i)voar(h[4]);pedir()});wrap.appendChild(b);return b});
+const v3=new THREE.Vector3();
+const rc=new THREE.Raycaster(),dir=new THREE.Vector3(),pt=new THREE.Vector3();let solidos=null;
+function posHS(w,h){if(!solidos){solidos=[];scene.traverse(o=>{if(o.isMesh&&!o.material.transparent&&o.material!==M.led)solidos.push(o)})}HS.forEach((p,i)=>{pt.set(p[0],p[1],p[2]);v3.copy(pt).project(camera);const x=(v3.x+1)/2*w,y=(1-v3.y)/2*h;let vis=v3.z<1&&x>16&&x<w-16&&y>64&&y<h-16;if(vis){dir.subVectors(pt,camera.position);const d=dir.length();rc.set(camera.position,dir.normalize());rc.far=d-.04;vis=rc.intersectObjects(solidos,false).length===0}hsEls[i].style.display=vis?'grid':'none';hsEls[i].style.transform=`translate(${x}px,${y}px)`;if(i===ativo){balao.style.left=Math.min(Math.max(8,x+22),w-250)+'px';balao.style.top=Math.max(8,y-20)+'px'}})}
+
+let W=1,H=1;
+function tam(){W=wrap.clientWidth;H=wrap.clientHeight;renderer.setSize(W,H,false);camera.aspect=W/H;camera.fov=W/H<1?64:42;camera.updateProjectionMatrix();pedir()}
+const ro=new ResizeObserver(tam);ro.observe(wrap);tam();
+// objetos parados não recalculam matriz a cada quadro
+scene.traverse(o=>{if(o.isMesh&&o.parent===scene){o.updateMatrix();o.matrixAutoUpdate=false}});
+const lim=new THREE.Box3(new THREE.Vector3(-1,.2,0),new THREE.Vector3(4.6,2.3,2.2));
+let ult=performance.now();bake();
+function loop(t){const dt=Math.min(.05,(t-ult)/1000);ult=t;
+  if(prog!==alvo){prog+=Math.sign(alvo-prog)*dt*1.4;prog=Math.min(1,Math.max(0,prog));aplica();bake();sujo=true}
+  if(voo){voo.t=Math.min(1,voo.t+dt*1.1);const e=1-(1-voo.t)**3;camera.position.lerpVectors(voo.p0,voo.p1,e);controls.target.lerpVectors(voo.t0,voo.t1,e);if(voo.t>=1)voo=null;sujo=true}
+  controls.target.clamp(lim.min,lim.max);controls.update();
+  if(sujo){sujo=false;renderer.render(scene,camera);posHS(W,H)}
+  requestAnimationFrame(loop)}
+window.__rf={renderer,scene,camera,controls,voar,set:p=>{prog=alvo=p;aplica();bake();pedir()}};
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
