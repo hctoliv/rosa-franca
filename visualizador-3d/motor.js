@@ -19,8 +19,9 @@ const pmrem=new THREE.PMREMGenerator(renderer);
 scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;scene.environmentIntensity=.45;
 const camera=new THREE.PerspectiveCamera(42,1,0.05,60);
 const controls=new OrbitControls(camera,renderer.domElement);
-controls.enableDamping=true;controls.dampingFactor=.08;controls.minDistance=.8;controls.maxDistance=P.distMax||8;controls.maxPolarAngle=1.53;
-controls.minAzimuthAngle=(P.az||[-1.25,1.25])[0];controls.maxAzimuthAngle=(P.az||[-1.25,1.25])[1];
+controls.enableDamping=true;controls.dampingFactor=.08;controls.minDistance=.3;controls.maxDistance=P.distMax||8;controls.minPolarAngle=.35;controls.maxPolarAngle=1.85;controls.zoomToCursor=false;
+controls.minAzimuthAngle=(P.az||[-1.35,1.35])[0];controls.maxAzimuthAngle=(P.az||[-1.35,1.35])[1];
+
 const ANI=Math.min(8,renderer.capabilities.getMaxAnisotropy());
 let sujo=true;const pedir=()=>{sujo=true};const bake=()=>{renderer.shadowMap.needsUpdate=true};
 
@@ -263,7 +264,7 @@ function swatches(id,nomeId,lista,fn){const el=document.getElementById(id),nm=do
 if(P.rotuloCor)document.getElementById('h-cor').textContent=P.rotuloCor;if(P.rotuloMad)document.getElementById('h-mad').textContent=P.rotuloMad;
 if(P.semLaca)document.getElementById('bl-cor').hidden=true;else swatches('sw-cor','n-cor',CORES,i=>M.laca.color.set(CORES[i][1]));
 if(P.semMadeira)document.getElementById('bl-mad').hidden=true;else swatches('sw-mad','n-mad',MADS,i=>{M.mad.color.set(MADS[i][2]);if(P.madPSegue)M.madP.color.set(MADS[i][2])});
-const V=P.vistas;const vb=document.getElementById('vistas');
+const V=P.vistas.filter(v=>v[0]!=='De cima').map(([n,p,t])=>[n,p.map((c,i)=>Math.min(Math.max(c,[S.x0+.2,.3,.2][i]),[S.x1-.2,S.h-.15,S.prof-.2][i])),t]);const vb=document.getElementById('vistas');
 vb.innerHTML=V.map((v,i)=>`<button data-i="${i}" aria-pressed="${i?'false':'true'}">${v[0]}</button>`).join('');
 let voo=null;
 function voar(i){const [,p,t]=V[i];voo={t:0,p0:camera.position.clone(),t0:controls.target.clone(),p1:new THREE.Vector3(...p),t1:new THREE.Vector3(...t)};[...vb.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i?'true':'false'));pedir()}
@@ -279,12 +280,15 @@ let W=1,H=1;
 function tam(){W=wrap.clientWidth;H=wrap.clientHeight;renderer.setSize(W,H,false);camera.aspect=W/H;camera.fov=W/H<1?(P.fovMovel||70):(P.fov||52);camera.updateProjectionMatrix();pedir()}
 new ResizeObserver(tam).observe(wrap);tam();
 scene.traverse(o=>{if(o.isMesh&&o.parent===scene){o.updateMatrix();o.matrixAutoUpdate=false}});
-const lim=new THREE.Box3(new THREE.Vector3(...(P.lim?P.lim[0]:[S.x0,.2,0])),new THREE.Vector3(...(P.lim?P.lim[1]:[S.x1,2.3,2.5])));
+const lim=new THREE.Box3(new THREE.Vector3(S.x0+.15,.25,.15),new THREE.Vector3(S.x1-.15,S.h-.3,S.prof-.15));
+const _d=new THREE.Vector3();function prende(){_d.subVectors(camera.position,controls.target);let t=1;['x','y','z'].forEach(k=>{const d=_d[k];if(d>1e-6)t=Math.min(t,(caixaCam.max[k]-controls.target[k])/d);else if(d<-1e-6)t=Math.min(t,(caixaCam.min[k]-controls.target[k])/d)});camera.position.copy(controls.target).addScaledVector(_d,Math.max(0,t))}
+// a câmera nunca sai do cômodo: assim nunca aparece o lado de fora do 3D
+const caixaCam=new THREE.Box3(new THREE.Vector3(S.x0+.18,.3,.18),new THREE.Vector3(S.x1-.18,S.h-.15,S.prof-.18));controls.maxDistance=Math.min(controls.maxDistance,Math.hypot(S.x1-S.x0,S.prof,S.h));
 let ult=performance.now();bake();
 function loop(t){const dt=Math.min(.05,(t-ult)/1000);ult=t;
   if(prog!==alvo){prog+=Math.sign(alvo-prog)*dt*1.4;prog=Math.min(1,Math.max(0,prog));aplica();bake();sujo=true}
   if(voo){voo.t=Math.min(1,voo.t+dt*1.1);const e=1-(1-voo.t)**3;camera.position.lerpVectors(voo.p0,voo.p1,e);controls.target.lerpVectors(voo.t0,voo.t1,e);if(voo.t>=1)voo=null;sujo=true}
-  controls.target.clamp(lim.min,lim.max);controls.update();
+  controls.target.clamp(lim.min,lim.max);controls.update();if(!caixaCam.containsPoint(camera.position)){prende();sujo=true}
   if(sujo){sujo=false;if(cidade)cidade.visible=camera.position.y<S.h+.2&&camera.position.x>S.x0-.3&&camera.position.x<S.x1+.3&&camera.position.z>-.3&&camera.position.z<S.prof+.3;renderer.render(scene,camera);posHS(W,H)}
   requestAnimationFrame(loop)}
 window.__rf={V,renderer,scene,camera,controls,voar,set:p=>{prog=alvo=p;aplica();bake();pedir()}};
