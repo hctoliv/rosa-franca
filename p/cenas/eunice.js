@@ -8,10 +8,11 @@ export default {
   piso: 'porcelanato', pisoCor: '#d9d0c6', parede: '#ede7df',
   sala: {x0: 0, x1: W, prof: P1, h: H, esq: P1, dir: P1, rodape: false, fundo: false},
   sol: [1.8, 9, 2.2], solAlvo: [1.8, 0, 1.2], solInt: .45, exposicao: .9, hemi: .14, fill: .12, env: .5,
+  camCaixas: [[[.6, .3, .95], [3.25, 2.4, 3.05]]],
   fov: 58, fovV: 74, az: [-Infinity, Infinity], distMax: 3.4, distMin: .5,
   lim: [[.5, .3, .6], [3.2, 2.0, 2.8]],
   vistas: [
-    ['Cozinha', [1.55, 1.6, 3.1], [1.85, 1.15, 0]],
+    ['Cozinha', [1.55, 1.6, 3.05], [1.85, 1.15, 0]],
     ['Bancada', [2.0, 1.55, 1.7], [2.0, 1.05, 0]],
     ['Cristaleira', [2.3, 1.5, 2.0], [0, 1.35, 1.2]],
     ['Mesa e janela', [.9, 1.55, 1.3], [3.0, 1.0, 2.4]],

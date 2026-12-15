@@ -230,11 +230,14 @@ if(!movel&&P.ao!==false)Promise.all([import('three/addons/postprocessing/EffectC
   const c=new EffectComposer(renderer,new THREE.WebGLRenderTarget(1,1,{type:THREE.HalfFloatType}));
   const n8=new N8AOPass(scene,camera,W,H);n8.setQualityMode('Medium');Object.assign(n8.configuration,{aoRadius:P.aoRaio||.55,distanceFalloff:.5,intensity:P.aoInt||2.4,gammaCorrection:false,halfRes:true,depthAwareUpsampling:true,color:new THREE.Color('#1c140e')});
   c.addPass(n8);c.addPass(new OutputPass());c.addPass(new SMAAPass(W*DPR,H*DPR));c.setPixelRatio(DPR);c.setSize(W,H);comp=c;window.__rf.comp=c;pedir()}).catch(e=>console.warn('AO desligado',e));
+// mantém a câmera dentro do cômodo (união de caixas permitidas)
+const CX=(P.camCaixas||[]).map(c=>new THREE.Box3(new THREE.Vector3(...c[0]),new THREE.Vector3(...c[1])));const _p=new THREE.Vector3(),_q=new THREE.Vector3();
+function prende(){if(!CX.length)return;const c=camera.position;let best=null,bd=1e9;for(const b of CX){if(b.containsPoint(c))return;_q.copy(c).clamp(b.min,b.max);const d=_q.distanceToSquared(c);if(d<bd){bd=d;best=_p.copy(_q)}}c.copy(best);sujo=true}
 let ult=performance.now();bake();
 function loop(t){const dt=Math.min(.05,(t-ult)/1000);ult=t;
   if(prog!==alvo){prog+=Math.sign(alvo-prog)*dt*1.4;prog=Math.min(1,Math.max(0,prog));aplica();bake();sujo=true}
   if(voo){voo.t=Math.min(1,voo.t+dt*1.1);const e=1-(1-voo.t)**3;camera.position.lerpVectors(voo.p0,voo.p1,e);controls.target.lerpVectors(voo.t0,voo.t1,e);if(voo.t>=1)voo=null;sujo=true}
-  controls.target.clamp(lim.min,lim.max);controls.update();
+  controls.target.clamp(lim.min,lim.max);controls.update();prende();
   if(sujo){sujo=false;if(comp)comp.render();else renderer.render(scene,camera);posHS(W,H)}
   requestAnimationFrame(loop)}
 window.__rf={V,renderer,scene,camera,controls,voar,set:p=>{prog=alvo=p;aplica();bake();pedir()}};

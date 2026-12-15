@@ -8,13 +8,14 @@ export default {
   piso: 'porcelanato', pisoCor: '#d8cbbd', parede: '#ece5db',
   sala: {x0: 0, x1: W, prof: P1, h: H, esq: P1, dir: P1, rodape: false, fundo: false},
   sol: [1.9, 9, 2.2], solAlvo: [1.9, 0, 1.2], solInt: .45, exposicao: .9, hemi: .14, fill: .12, env: .5,
+  camCaixas: [[[.5, .3, .95], [2.9, 2.4, 2.5]]],
   fov: 58, fovV: 74, az: [-Infinity, Infinity], distMax: 3.4, distMin: .5,
   lim: [[.5, .3, .6], [3.3, 2.0, 2.8]],
   vistas: [
-    ['Cozinha', [1.75, 1.6, 2.6], [2.0, 1.1, 0]],
+    ['Cozinha', [1.75, 1.6, 2.5], [2.0, 1.1, 0]],
     ['Pia e cooktop', [1.6, 1.55, 1.75], [1.5, 1.0, 0]],
     ['Lavanderia', [1.4, 1.55, 2.1], [3.8, 1.2, 1.1]],
-    ['Torre e café', [2.0, 1.6, .4], [1.9, 1.2, 3.4]],
+    ['Torre e café', [2.0, 1.6, .95], [1.9, 1.2, 3.4]],
   ],
   pontos: [
     [1.9, 1.7, .03, 'Parede da pia inteira em porcelanato de placas grandes: sem aéreos, a cozinha fica mais leve.', 1],
