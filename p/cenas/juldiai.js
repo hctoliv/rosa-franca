@@ -33,19 +33,26 @@ export default {
     // ---------- fechamento: teto, parede do bar, living ----------
     X.teto(-.1, W + .1, -.1, P2 + .1, H);
     // parede entre cozinha e living (vista da cozinha) com vão do bar
-    const xa0 = .55, xa1 = 2.55;
-    X.paredeF(0, xa0, 0, H, P1); X.paredeF(xa1, W, 0, H, P1); X.paredeF(xa0, xa1, 2.1, H, P1);
-    K.parede(0, xa0, 0, H, P1 + .12); K.parede(xa1, W, 0, H, P1 + .12); K.parede(xa0, xa1, 2.1, H, P1 + .12);
-    bx(xa0, xa1, 2.1, 2.12, P1, P1 + .12, M.parede); bx(xa0 - .01, xa0, 0, 2.1, P1, P1 + .12, M.parede); bx(xa1, xa1 + .01, 0, 2.1, P1, P1 + .12, M.parede);
-    // mureta e tampo de madeira do bar
-    bx(xa0, xa1, 0, .98, P1, P1 + .12, std({color: '#efe9e1', roughness: .8}));
-    bx(xa0 - .02, xa1 + .02, .98, 1.03, P1 - .38, P1 + .16, M.madP, undefined, .006);
-    led(xa0, xa1, .975, P1 - .02, .7);
+    const xa0 = 0, xa1 = 2.55;
+    X.paredeF(xa1, W, 0, H, P1); X.paredeF(xa0, xa1, 2.1, H, P1);
+    K.parede(xa1, W, 0, H, P1 + .12); K.parede(xa0, xa1, 2.1, H, P1 + .12);
+    bx(xa0, xa1, 2.1, 2.12, P1, P1 + .12, M.parede); bx(xa1, xa1 + .01, 0, 2.1, P1, P1 + .12, M.parede);
+    // tampo de madeira do bar, de parede a parede, sem mureta
+    bx(xa0, xa1 + .02, .98, 1.03, P1 - .38, P1 + .16, M.madP, undefined, .006);
+    led(xa0 + .02, xa1, .975, P1 - .1, .7);
     X.banqueta(1.15, P1 - .35); X.banqueta(1.95, P1 - .35);
     // vaso de vidro com folhagem no bar
     cil(.055, .2, phys({color: '#ffffff', transparent: true, opacity: .25, roughness: .05, clearcoat: 1, depthWrite: false}), .85, 1.13, P1 - .05, undefined, 24, .07);
     vaso(.85, 1.2, P1 - .05, {r: .04, h: .01, mat: M.vidro, n: 14, esc: 1.3});
 
+    // ---------- porta na parede esquerda, ao lado da geladeira ----------
+    const gp = grupo(0, 0, 1.9, Math.PI / 2);
+    em(gp, () => {
+      bx(0, .06, 0, 2.16, 0, .05, M.branco); bx(.86, .92, 0, 2.16, 0, .05, M.branco); bx(0, .92, 2.1, 2.16, 0, .05, M.branco);
+      bx(.06, .86, .005, 2.1, 0, .04, std({color: '#f4f2ee', roughness: .5}), gp, .004);
+      bx(.72, .84, 1.02, 1.045, .04, .1, M.inoxEsc, gp, .006); bx(.77, .8, 1.0, 1.07, .04, .05, M.inoxEsc);
+      bx(.06, .86, 0, .07, .04, .045, M.branco);
+    });
     // ---------- geladeira + torre ----------
     geladeira(.04, .84, .02, .72, 1.86);
     contato(0, .9, .62, .5);
