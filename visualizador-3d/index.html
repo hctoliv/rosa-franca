@@ -170,10 +170,10 @@ bx(-2.4,4.75,0,2.7,-.06,0,M.parede);
 bx(-2.4,0,0,2.7,-.03,.001,M.madP);
 for(let x=-2.4;x<0;x+=.6)bx(x,x+.004,0,2.7,.001,.003,M.pretoFosco);
 bx(-1.45,-.55,0,2.12,0,.012,M.porta,scene,.003);
-bx(-1.5,-.5,2.12,2.17,0,.02,M.madP);
+bx(-1.5,-.5,2.12,2.17,0,.02,M.madP);bx(-1.5,-1.45,0,2.12,0,.02,M.madP);bx(-.55,-.5,0,2.12,0,.02,M.madP);
 cil(.012,.16,M.inox,-.62,1.05,.04).rotation.x=Math.PI/2;
 bx(-2.4,4.75,2.62,2.7,0,.05,M.branco);
-bx(-2.4,4.75,0,.07,0,.012,M.branco);
+bx(-2.4,-1.5,0,.07,0,.012,M.branco);bx(-.5,4.75,0,.07,0,.012,M.branco);
 const contato=(x0,x1,z0,prof)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(x1-x0,prof),new THREE.MeshBasicMaterial({map:tSom,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set((x0+x1)/2,-.002,z0+prof/2);m.renderOrder=1;scene.add(m)};
 
 const anim=[];
