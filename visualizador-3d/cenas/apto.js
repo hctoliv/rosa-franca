@@ -2,8 +2,12 @@
 export default {
   laca: '#4d6a99', madeira: '#dcae80', madeiraSw: '#c08d5f', madPSegue: true,
   pisoCor: '#e2b88f', parede: '#ebe6de',
-  sala: {x0: 0, x1: 9.2, prof: 3.8, h: 2.6, esq: 3.8, dir: 3.8, rodape: false},
-  sol: [3.5, 7, 8], solAlvo: [4.6, 1, 1.9], solInt: 1.25,
+  sala: {x0: 0, x1: 9.2, prof: 3.8, h: 2.6},
+  solInt: 1.6, luzTeto: 1.2,
+  aberturas: [
+    {parede: 'frente', tipo: 'janela', a: 2.5, b: 5.8, y0: 0, y1: 2.35, folhas: 4, cortina: '#ddd3c4', luz: 2.5},
+    {parede: 'dir', tipo: 'janela', a: 1.5, b: 2.9, y0: 1.05, y1: 2.25, folhas: 2, luz: 2},
+  ],
   az: [-2.1, 2.1], distMax: 12,
   lim: [[0, .2, 0], [9.2, 2.3, 3.8]],
   vistas: [
@@ -172,9 +176,15 @@ export default {
     bx(6.0, 9.2, 0, .18, .62, 3.8, M.mad, K.scene, .004);
     const cm = cama(9.16, 2.2, 1.6, 2.0, {ry: -Math.PI / 2, base: '#cfc7bb', edredom: std({color: '#c9ccd3', roughness: .95, bumpMap: null}), trav: '#9aa1ad', xad: K.M.tecido('#dfe2e8')});
     cm.position.y = .18;
-    janelaLado(9.2, 1.4, 3.0, 1.05, 2.25, 'dir', {folhas: 2, luz: 2});
-    bx(9.17, 9.2, 2.25, 2.45, 1.3, 3.1, M.pretoFosco);
     planta(8.9, 3.45, .8, .18);
+    // vida no entorno: mesa de centro, banquetas, ventiladores, luminárias, plantas
+    K.mesaRedonda(4.35, 2.2, .38, {h: .4, tampo: M.madP});
+    K.livrosDeitados(4.35, .4, 2.2, 2); vaso(4.45, .4, 2.05, {r: .04, h: .08, mat: M.creme, n: 7, esc: .6});
+    K.banqueta(2.2, 1.6); K.banqueta(2.2, 2.3);
+    K.pendenteLuz(1.6, 1.65, {L: .9, r: .13}); K.pendenteLuz(1.6, 2.25, {L: .9, r: .13});
+    K.ventiladorTeto(3.6, 2.2, 2.6); K.ventiladorTeto(7.9, 2.2, 2.6);
+    K.luminariaPe(2.45, 3.45);
+    planta(5.95, 3.5, 1.1);
 
   },
 };

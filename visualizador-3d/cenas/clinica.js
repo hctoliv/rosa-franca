@@ -4,15 +4,19 @@ export default {
   cores: [['Verde oliva', '#6f7550'], ['Azul petróleo', '#36586a'], ['Areia', '#d9c8ad'], ['Off-white', '#ebe6de']],
   madeira: '#e9c394', madeiraSw: '#d6ad7b', madPSegue: true,
   granito: '#f6efe4', piso: 'porcelanato', pisoCor: '#ddd8d0', parede: '#e9e3d8',
-  sala: {x0: -1.2, x1: 4.2, prof: 4.4, h: 2.7, esq: 4.4, rodape: false},
-  sol: [3, 7, 7], solAlvo: [1.5, 1, 1.5], solInt: 1.05,
+  sala: {x0: -1.2, x1: 4.2, prof: 4.6, h: 2.7, rodape: ['frente', 'dir']},
+  solInt: 1.4, luzTeto: 1.2,
+  aberturas: [
+    {parede: 'frente', tipo: 'janela', a: 2.2, b: 4.0, y0: 0, y1: 2.3, folhas: 2, caixilho: '#1f2022'},
+    {parede: 'dir', tipo: 'janela', a: 2.4, b: 3.9, y0: 1.0, y1: 2.2, persiana: true, semSol: true},
+  ],
   az: [-1.4, 1.4], distMax: 9,
-  lim: [[-1, .3, 0], [4, 2.2, 4]],
+  lim: [[-1, .3, 0], [4, 2.2, 4.4]],
   vistas: [
-    ['Visão geral', [2.4, 1.75, 5.3], [1.2, 1.0, 1.3]],
-    ['Balcão', [1.6, 1.5, 4.4], [.5, 1.0, 2.3]],
+    ['Visão geral', [2.4, 1.7, 4.45], [.9, 1.0, 1.0]],
+    ['Balcão', [1.9, 1.5, 4.3], [.4, 1.0, 2.2]],
     ['Sala de espera', [.6, 1.45, 3.7], [3.2, .8, .8]],
-    ['De cima', [1.5, 8, 6.5], [1.5, 0, 2]],
+    ['De cima', [1.5, 8, 7.5], [1.5, 0, 2.2]],
   ],
   pontos: [
     [.4, 1.15, 2.6, 'Balcão em L com tampo de madeira e frente em revestimento texturizado, resistente ao uso diário.', 1],
@@ -61,6 +65,10 @@ export default {
     cil(.25, .02, M.madP, 2.6, .42, 1.7, K.scene, 32); cil(.03, .4, M.pretoFosco, 2.6, .21, 1.7, K.scene, 12); cil(.18, .02, M.pretoFosco, 2.6, .01, 1.7, K.scene, 24);
     livrosDeitados(2.6, .43, 1.7, 2);
     sombraRed(2.6, 1.7, .4);
+    planta(3.9, 4.25, 1.0); K.poltrona(3.6, 3.0, -Math.PI / 2, '#d9cfc0');
+    K.relogio(4.19, 1.9, 1.5, -Math.PI / 2);
+    K.cadeiraEsc(.55, 1.7, 0, {cor: '#2a2a2c', couro: true});
+    const mon = K.grupo(.55, .77, 2.3, Math.PI); bx(-.25, .25, .12, .42, -.01, .01, M.preto, mon, .004); bx(-.02, .02, 0, .12, -.03, -.01, M.pretoFosco, mon);
     // plafon do teto não existe; luminárias de embutir sugeridas pelo LED da parede
   },
 };

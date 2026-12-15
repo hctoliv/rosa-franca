@@ -2,14 +2,19 @@
 export default {
   laca: '#ebe6dc', madeira: '#e6c497', madeiraSw: '#d4ad7c', madPSegue: true,
   pisoCor: '#f0d6b4', parede: '#efebe4',
-  sala: {x0: -1.6, x1: 1.5, prof: 3.6, h: 2.6, esq: 3.6, dir: 3.6, rodape: false},
-  sol: [-1, 6, 6], solAlvo: [0, 1, .3], solInt: .8, exposicao: .95,
-  lim: [[-1.4, .3, 0], [1.4, 2.2, 2.5]],
+  sala: {x0: -1.6, x1: 1.5, prof: 4.0, h: 2.6},
+  solInt: 1.3, exposicao: .95, solLado: -1.2,
+  aberturas: [
+    {parede: 'dir', tipo: 'janela', a: .35, b: 1.65, y0: .95, y1: 2.3, persiana: true, folhas: 1},
+    {parede: 'frente', tipo: 'porta', a: -1.4, b: -.6, mao: 'e'},
+  ],
+  lim: [[-1.4, .3, 0], [1.4, 2.2, 3.8]],
   vistas: [
-    ['Visão geral', [0, 1.5, 4.4], [0, 1.3, .3]],
+    ['Visão geral', [0, 1.55, 3.85], [0, 1.25, .3]],
     ['Bancada', [.7, 1.35, 1.7], [.7, 1.05, .2]],
     ['Guarda-roupa', [-.7, 1.4, 2.4], [-.8, 1.2, .2]],
-    ['Lateral', [-1.3, 1.55, 2.7], [.4, 1.1, .3]],
+    ['Lateral', [1.3, 1.6, 3.8], [-.6, 1.0, .6]],
+    ['De cima', [0, 7.5, 7], [0, 0, 2]],
   ],
   pontos: [
     [.7, 1.68, .2, 'Prateleira com LED embutido por baixo: ilumina a bancada sem ofuscar a tela.', 1],
@@ -18,7 +23,6 @@ export default {
   ],
   montar(K) {
     const {M, bx, cil, mesh, std, THREE, caixa, porta, led, contato, livros, livrosDeitados, vaso, quadro, cadeiraEsc, luminariaMesa, tapete, janelaLado, rnd, grupo, em} = K;
-    bx(-1.6, 1.5, 0, .08, 0, .012, M.branco);
     // ---------- guarda-roupa ----------
     const xa = -1.35, xb = -.25, D = .6;
     caixa(xa, xb, .06, 2.5, 0, D, [2.05, .45], {lado: M.laca, topoMat: M.laca});
@@ -59,9 +63,9 @@ export default {
     // cadeira de escritório branca
     cadeiraEsc(.55, 1.05, Math.PI + .15, {cor: '#d9d6d1', base: std({color: '#f2f1ee', roughness: .4}), tela: true});
     tapete(.2, 1.6, 1.1, '#e4dccf');
-    // janela com persiana
-    janelaLado(1.5, .35, 1.65, .95, 2.3, 'dir', {folhas: 1, luz: 1.6, caixilho: M.pretoFosco});
-    for (let y = 1.0; y < 2.28; y += .035) bx(1.42, 1.44, y, y + .025, .4, 1.6, std({color: '#f4f2ee', roughness: .5}));
-    bx(1.38, 1.5, .93, .96, .3, 1.7, M.branco);
+    K.poltrona(-.9, 3.05, Math.PI * .85, '#c9bba6'); K.luminariaPe(-1.35, 3.6);
+    K.planta(1.2, 3.65, 1.0);
+    K.mesaRedonda(-.3, 3.3, .22, {h: .5});
+    K.quadro(1.49, 1.6, 2.6, .6, .8, K.artes.abstrata, {ry: -Math.PI / 2});
   },
 };

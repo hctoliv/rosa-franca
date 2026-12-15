@@ -2,14 +2,19 @@
 export default {
   semLaca: true, madeira: '#e7c193', madeiraSw: '#d4aa78', madPSegue: true,
   piso: 'porcelanato', pisoCor: '#e8dfd2', parede: '#ece6dc',
-  sala: {x0: 0, x1: 3.2, prof: 3.6, h: 2.6, esq: 3.6, dir: 3.6, rodape: false},
-  sol: [1.5, 6, 6], solAlvo: [1.4, 1, .3], solInt: .9, exposicao: .92,
-  lim: [[-.3, .3, 0], [3.1, 2.2, 2.5]],
+  sala: {x0: 0, x1: 3.3, prof: 4.4, h: 2.6, rodape: ['frente', 'esq', 'dir']},
+  solInt: 1.4, exposicao: .92,
+  aberturas: [
+    {parede: 'dir', tipo: 'janela', a: 1.5, b: 3.0, y0: 1.0, y1: 2.2, cortina: '#ebe5da'},
+    {parede: 'esq', tipo: 'porta', a: 2.9, b: 3.7},
+  ],
+  lim: [[.1, .3, 0], [3.2, 2.2, 4.2]],
   vistas: [
-    ['Visão geral', [1.5, 1.45, 4.4], [1.5, 1.3, .3]],
+    ['Visão geral', [1.55, 1.55, 4.25], [1.55, 1.25, .3]],
     ['Bancada', [1.7, 1.45, 1.55], [1.65, 1.05, .2]],
     ['Nicho', [1.1, 1.55, 1.75], [1.2, 1.5, .1]],
-    ['Lateral', [3.0, 1.55, 2.6], [1.2, 1.1, .3]],
+    ['Lateral', [3.1, 1.6, 4.2], [1.0, 1.0, .5]],
+    ['De cima', [1.6, 7.5, 7.5], [1.6, 0, 2.2]],
   ],
   pontos: [
     [1.15, 1.72, .32, 'Nicho com LED embutido: ilumina a bancada e expõe o que é bonito.', 2],
@@ -65,5 +70,12 @@ export default {
     cil(.045, .12, M.creme, 2.85, yt + .09, .2, K.scene, 20);
     for (let i = 0; i < 4; i++) cil(.008, .2, M.madP, 2.85 + rnd(-.02, .02), yt + .2, .2 + rnd(-.02, .02), K.scene, 8);
     panela(2.4, yt + .06, .38, '#d9d2c6', .1);
+    // mesa redonda com cadeiras, pendente, plantas e quadro
+    K.mesaRedonda(1.7, 2.9, .5, {tampo: q});
+    [[1.15, 2.9, Math.PI / 2], [2.25, 2.9, -Math.PI / 2], [1.7, 3.45, Math.PI]].forEach(([x, z, r]) => K.cadeira(x, z, r, {mat: M.madP, assento: M.tecido('#e3d9c9')}));
+    K.pendenteLuz(1.7, 2.9, {L: .6, r: .16, cor: '#d9cdb9'});
+    vaso(1.7, .76, 2.9, {r: .05, h: .1, mat: M.creme, n: 9, esc: .7, flores: '#f2ede4'});
+    planta(.35, 4.1, 1.1); planta(3.0, 4.1, .9);
+    K.quadro(3.29, 1.55, 3.7, .5, .7, K.artes.folhas, {ry: -Math.PI / 2});
   },
 };

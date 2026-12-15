@@ -3,15 +3,19 @@ export default {
   laca: '#e4e0d8', madeira: '#cf9f6e', madeiraSw: '#b88a5c', madPSegue: true,
   cores: [['Fendi', '#b9ab98'], ['Verde sálvia', '#7d9a7f'], ['Azul petróleo', '#36586a'], ['Grafite', '#4b4b4e']],
   pisoCor: '#d3ccc4', parede: '#e9e5de',
-  sala: {x0: -2.2, x1: 4.2, prof: 4.6, h: 2.6, esq: 4.6, rodape: false},
-  sol: [3, 7, 7], solAlvo: [1, 1, 1.2], solInt: 1.2,
+  sala: {x0: -2.2, x1: 4.2, prof: 5.0, h: 2.6, rodape: ['frente', 'dir']},
+  solInt: 1.5, luzTeto: 1.3,
+  aberturas: [
+    {parede: 'frente', tipo: 'janela', a: -1.9, b: 1.6, y0: 0, y1: 2.35, folhas: 3, caixilho: '#1f2022', luz: 2.5},
+    {parede: 'dir', tipo: 'janela', a: 2.6, b: 4.4, y0: .9, y1: 2.3, cortina: '#e8e2d8'},
+  ],
   az: [-1.5, 1.5], distMax: 10,
-  lim: [[-2, .3, 0], [4, 2.2, 4]],
+  lim: [[-2, .3, 0], [4, 2.2, 4.8]],
   vistas: [
-    ['Showroom', [4.0, 1.75, 4.8], [.8, 1.0, .9]],
+    ['Showroom', [3.9, 1.7, 4.75], [.6, 1.0, 1.0]],
     ['Escritório', [.4, 1.45, 3.4], [2.7, 1.15, .4]],
     ['Mostruário', [2.3, 1.4, 2.7], [2.3, 1.3, .2]],
-    ['De cima', [1, 8.5, 6.8], [1, 0, 1.6]],
+    ['De cima', [1, 8.5, 8.0], [1, 0, 2.0]],
   ],
   pontos: [
     [2.3, 1.95, .3, 'Estante com prateleiras iluminadas por fita de LED embutida: as amostras de acabamento ficam à vista.', 2],
@@ -91,6 +95,10 @@ export default {
     cadeira(.45, 2.45, 0, {mat: M.pretoFosco, assento: M.tecido('#cbbfae')});
     sombraRed(0, 3.3, 1.2);
     livrosDeitados(.5, .78, 3.3, 2);
-    planta(-1.85, 3.9, 1.1);
+    planta(-1.85, 4.6, 1.1);
+    K.pendenteLuz(-.45, 3.3, {L: .8, r: .15}); K.pendenteLuz(.45, 3.3, {L: .8, r: .15});
+    K.poltrona(-1.55, 3.0, Math.PI * .7, '#cbbfae'); K.luminariaPe(-1.95, 2.45);
+    planta(4.0, .5, 1.0);
+    K.relogio(4.19, 1.9, 1.6, -Math.PI / 2);
   },
 };

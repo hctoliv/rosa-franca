@@ -2,14 +2,19 @@
 export default {
   semLaca: true, madeira: '#e3b886', madeiraSw: '#cfa06c', madPSegue: true,
   granito: '#efe6d6', piso: 'porcelanato', pisoCor: '#d9d0c4', parede: '#bfc2c4',
-  sala: {x0: -1.4, x1: 2.75, prof: 3.6, h: 2.6, dir: 3.6, rodape: false},
-  sol: [-2, 6, 6], solAlvo: [1.2, 1, .3], solInt: 1.15,
-  lim: [[-1, .3, 0], [2.7, 2.2, 2.5]],
+  sala: {x0: -1.6, x1: 2.75, prof: 4.2, h: 2.6, rodape: ['frente', 'esq', 'dir']},
+  solInt: 1.5,
+  aberturas: [
+    {parede: 'esq', tipo: 'janela', a: 1.3, b: 2.9, y0: .9, y1: 2.2, cortina: '#e3ddd3'},
+    {parede: 'frente', tipo: 'porta', a: 1.6, b: 2.42},
+  ],
+  lim: [[-1.4, .3, 0], [2.6, 2.2, 4]],
   vistas: [
-    ['Visão geral', [1.1, 1.45, 4.4], [1.25, 1.3, .3]],
+    ['Visão geral', [1.0, 1.55, 4.05], [1.15, 1.2, .3]],
     ['Bancada', [1.45, 1.5, 1.55], [1.35, 1.0, .2]],
-    ['Lateral', [-.9, 1.55, 2.5], [1.3, 1.1, .3]],
-    ['De cima', [1.2, 3.6, 2.4], [1.2, .7, .4]],
+    ['Lateral', [-1.4, 1.6, 4.0], [1.4, 1.0, .4]],
+    ['Copa', [2.5, 1.55, 3.9], [-.5, .9, 2.0]],
+    ['De cima', [.6, 7.5, 7.2], [.6, 0, 2.1]],
   ],
   pontos: [
     [.62, 1.7, .3, 'Nicho aberto no aéreo para temperos e utensílios sempre à mão.', 1],
@@ -49,6 +54,14 @@ export default {
     vaso(.5, 1.578, .18, {r: .045, h: .1, mat: M.creme, n: 8, esc: .7});
     [.7, .78, .86].forEach((x, i) => cil(.025, .1, std({color: ['#7a3b22', '#c7a24a', '#3d5a2f'][i], roughness: .5}), x, 1.628, .16, K.scene, 16));
     panela(2.1, yt + .06, .4, '#2f2f31', .1);
+    // mesa de jantar, cadeiras, pendentes e plantas
+    K.mesa(-.55, 2.55, .85, 1.4, {tampo: M.mad});
+    [[-.95, 2.15, Math.PI / 2], [-.95, 2.95, Math.PI / 2], [-.15, 2.15, -Math.PI / 2], [-.15, 2.95, -Math.PI / 2]].forEach(([x, z, r]) => K.cadeira(x, z, r, {mat: M.madP, assento: M.tecido('#c9bca8')}));
+    K.pendenteLuz(-.55, 2.25, {L: .7, r: .13}); K.pendenteLuz(-.55, 2.85, {L: .7, r: .13});
+    K.vaso(-.55, .76, 2.55, {r: .06, h: .12, mat: M.creme, n: 10, esc: .8});
+    K.planta(-1.3, 3.9, 1.1); K.planta(2.45, .9 + 2.4, .9);
+    K.quadro(-.4, 1.55, 4.19, .7, .5, K.artes.abstrata, {ry: Math.PI});
+    K.relogio(-1.59, 1.8, .7, Math.PI / 2);
     bx(.15, .5, yt + .03, yt + .05, .05, .32, M.madP, K.scene, .005);
     cil(.05, .16, M.creme, .3, yt + .11, .45, K.scene, 20);
     for (let i = 0; i < 4; i++) cil(.008, .22, M.madP, .3 + rnd(-.02, .02), yt + .2, .45 + rnd(-.02, .02), K.scene, 8);

@@ -2,14 +2,19 @@
 export default {
   semLaca: true, madeira: '#e8c49a', madeiraSw: '#d4ad7c', madPSegue: true,
   piso: 'porcelanato', pisoCor: '#e6e1d9', parede: '#ece7df',
-  sala: {x0: -.6, x1: 1.9, prof: 2.8, h: 2.6, esq: 2.8, rodape: false, fundoMat: 'marmBege', esqMat: 'marmBege'},
-  sol: [2, 6, 5], solAlvo: [.6, 1, .3], solInt: .9,
-  lim: [[-.5, .3, 0], [1.8, 2.0, 2]],
+  sala: {x0: -.6, x1: 1.9, prof: 3.2, h: 2.6, rodape: false, fundoMat: 'marmBege', esqMat: 'marmBege', dirMat: 'marmBege', frenteMat: 'marmBege'},
+  solInt: 1.1, luzTeto: 2,
+  aberturas: [
+    {parede: 'esq', tipo: 'janela', a: 1.6, b: 2.5, y0: 1.6, y1: 2.15, folhas: 1, caixilho: '#e9e7e2'},
+    {parede: 'frente', tipo: 'porta', a: .1, b: .85},
+  ],
+  lim: [[-.5, .3, 0], [1.8, 2.0, 3]],
   vistas: [
-    ['Visão geral', [.75, 1.45, 3.0], [.65, 1.05, .25]],
+    ['Visão geral', [.75, 1.55, 3.05], [.6, 1.0, .25]],
     ['Cuba', [.75, 1.5, 1.3], [.62, .85, .25]],
     ['Gavetas', [1.6, 1.0, 1.4], [.6, .6, .3]],
-    ['Lateral', [-.4, 1.4, 2.1], [.7, .9, .3]],
+    ['Lateral', [1.4, 1.5, 3.0], [-.2, .9, .8]],
+    ['De cima', [.65, 6.5, 6], [.65, 0, 1.5]],
   ],
   pontos: [
     [.62, .92, .3, 'Cuba esculpida no próprio tampo, sem emendas: a água escoa por uma fenda escondida.', 1],
@@ -44,6 +49,13 @@ export default {
     const vidro = std({color: '#e4eeeb', transparent: true, opacity: .15, roughness: .03, depthWrite: false});
     bx(1.5, 1.51, 0, 2.0, .02, 1.1, vidro);
     bx(1.5, 1.51, 2.0, 2.02, .02, 1.1, cr);
+    // espelho, vaso sanitário, chuveiro e toalheiro
+    bx(.05, 1.15, 1.2, 2.05, 0, .012, std({color: '#a9b0ae', metalness: 1, roughness: .06, envMapIntensity: .6}), K.scene, .004);
+    K.vasoSanitario(-.59, 1.85, Math.PI / 2);
+    cil(.012, .5, cr, 1.85, 2.0, .7, K.scene, 10).rotation.z = Math.PI / 2;
+    cil(.1, .015, cr, 1.6, 1.98, .7, K.scene, 32);
+    cil(.008, .55, cr, 1.0, 1.25, 3.17, K.scene, 8).rotation.z = Math.PI / 2;
+    bx(.8, 1.2, .75, 1.25, 3.12, 3.16, M.tecido('#e9e2d6'), K.scene, .01);
     // toalha e frasco
     bx(-.02, .1, y1, y1 + .05, .25, .45, M.tecido('#ebe5da'), K.scene, .015);
     cil(.028, .14, std({color: '#e9e2d6', roughness: .3}), 1.12, y1 + .07, .3, K.scene, 20);

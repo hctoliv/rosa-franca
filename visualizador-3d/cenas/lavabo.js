@@ -3,14 +3,16 @@ export default {
   laca: '#2f5b43', lacaRough: .9, rotuloCor: 'Cor da parede', semMadeira: true,
   cores: [['Terracota', '#a24c2a'], ['Azul petróleo', '#2f4e5c'], ['Grafite', '#3e3e40'], ['Areia', '#d9c8ad']],
   couro: '#6f4129', piso: 'porcelanato', pisoCor: '#dcd8d2',
-  sala: {x0: -.5, x1: 2.0, prof: 2.6, h: 2.6, dir: 2.6, rodape: false, fundoMat: 'laca', dirMat: 'laca'},
-  sol: [-1, 6, 5], solAlvo: [.8, 1, .3], solInt: .95, exposicao: .98,
-  lim: [[-.4, .3, 0], [1.9, 2.0, 2]],
+  sala: {x0: -.5, x1: 2.0, prof: 3.0, h: 2.6, rodapeMat: 'pretoFosco', fundoMat: 'laca', dirMat: 'laca', esqMat: 'laca', frenteMat: 'laca'},
+  sol: [6, 6, 6], solInt: .6, exposicao: 1.0, luzTeto: 2.2, spots: false,
+  aberturas: [{parede: 'frente', tipo: 'porta', a: .9, b: 1.65}],
+  lim: [[-.4, .3, 0], [1.9, 2.0, 2.8]],
   vistas: [
-    ['Visão geral', [.7, 1.5, 3.0], [.8, 1.25, .25]],
+    ['Visão geral', [.75, 1.55, 2.85], [.75, 1.2, .25]],
     ['Cuba', [.55, 1.45, 1.35], [.55, 1.0, .25]],
     ['Espelho', [.6, 1.65, 1.7], [.6, 1.65, 0]],
-    ['Lateral', [-.3, 1.4, 2.2], [1.0, 1.0, .3]],
+    ['Lateral', [1.85, 1.5, 2.8], [.2, 1.0, .6]],
+    ['De cima', [.75, 6.5, 6], [.75, 0, 1.4]],
   ],
   pontos: [
     [1.0, .7, .56, 'Gabinete suspenso revestido em laminado que imita couro, com portas sem puxador.', 3],
@@ -20,7 +22,6 @@ export default {
   montar(K) {
     const {M, bx, cil, mesh, std, THREE, caixa, porta, contato, rnd} = K;
     const xa = -.15, xb = 1.95, D = .5, yb = .52, yt = .88;
-    bx(-.5, 2.0, 0, .07, 0, .012, std({color: '#cfcac3', roughness: .4}));
     caixa(xa, xb, yb, yt - .03, 0, D, [], {lado: M.couro, base: M.couro, topo: false});
     const w = (xb - xa) / 4;
     for (let i = 0; i < 4; i++) porta(xa + i * w, xa + (i + 1) * w, yb, yt - .03, D, M.couro, {hinge: i % 2 ? 'r' : 'l'});
@@ -52,6 +53,11 @@ export default {
       const h = mesh(new THREE.CylinderGeometry(.003, .004, L, 5), seco[1], g); h.position.y = L / 2;
       const t = mesh(new THREE.SphereGeometry(1, 10, 8), seco[i % 3], g); t.position.y = L; t.scale.set(i % 3 ? .014 : .028, i % 3 ? .06 : .11, i % 3 ? .014 : .028);
     }
+    // vaso sanitário, pendente e quadro
+    K.vasoSanitario(-.49, 1.9, Math.PI / 2);
+    K.pendenteLuz(1.6, .3, {L: 1.0, r: .1, cor: '#c9a45c'});
+    K.pendenteLuz(-.15, .3, {L: 1.15, r: .1, cor: '#c9a45c'});
+    K.quadro(1.99, 1.55, 1.6, .45, .6, K.artes.folhas, {ry: -Math.PI / 2, moldura: std({color: '#c9a45c', metalness: .8, roughness: .3})});
     // espelho orgânico
     const s = new THREE.Shape(); const pts = [];
     for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; const r = 1 + .08 * Math.sin(a * 3 + .6) + .05 * Math.cos(a * 2); pts.push(new THREE.Vector2(Math.cos(a) * .3 * r, Math.sin(a) * .42 * r)); }

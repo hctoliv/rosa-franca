@@ -2,14 +2,19 @@
 export default {
   laca: '#f1eee8', madeira: '#d9a571', madeiraSw: '#c08d5f', madPSegue: true,
   piso: 'porcelanato', pisoCor: '#e9e4dc', parede: '#efebe5',
-  sala: {x0: -1.5, x1: 3.4, prof: 4.4, h: 2.6, esq: 4.4, dir: 4.4, rodape: false},
-  sol: [-1, 6, 6], solAlvo: [1, 1, .5], solInt: 1.0,
-  lim: [[-1.3, .3, 0], [3.2, 2.2, 3]],
+  sala: {x0: -1.5, x1: 3.4, prof: 5.0, h: 2.6},
+  solInt: 1.4,
+  aberturas: [
+    {parede: 'esq', tipo: 'janela', a: .6, b: 3.2, y0: .25, y1: 2.35, folhas: 2, cortina: '#cfc5b8'},
+    {parede: 'frente', tipo: 'porta', a: 2.35, b: 3.17},
+  ],
+  lim: [[-1.3, .3, 0], [3.2, 2.2, 4.8]],
   vistas: [
-    ['Visão geral', [1.0, 1.55, 5.2], [1.0, 1.25, .4]],
+    ['Visão geral', [1.0, 1.65, 4.85], [1.0, 1.15, .5]],
     ['Cabeceira', [1.0, 1.4, 2.6], [1.0, 1.1, .1]],
     ['Armário', [2.0, 1.5, 2.6], [2.4, 1.2, .2]],
-    ['Lateral', [-1.2, 1.6, 3.4], [1.2, 1.0, .5]],
+    ['Lateral', [3.2, 1.6, 4.8], [-.3, 1.0, 1.4]],
+    ['De cima', [.95, 8, 8.2], [.95, 0, 2.4]],
   ],
   pontos: [
     [.22, .6, .3, 'Nichos em madeira viram criados-mudos, com gaveta e espaço para livros.', 1],
@@ -56,8 +61,10 @@ export default {
     cama(1.0, .03, 1.6, 2.05, {base: '#cfc7bb', edredom: xadrez('#e9e1d3', '#2b2724'), peseira: '#4a4440', trav: '#3c3936'});
     tapete(1.0, 2.0, 1.75, '#8f8a84');
     // janela com cortina na parede esquerda
-    const gj = grupo(-1.5, 0, 0, Math.PI / 2);
-    em(gj, () => { cortina(-3.4, -.3, .15, 2.55, '#cfc5b8'); });
     contato(-.8, 2.8, D, .3);
+    K.poltrona(-.8, 3.9, Math.PI * .75, '#b9ada0'); K.luminariaPe(-1.25, 4.5);
+    K.mesaRedonda(-.25, 4.4, .22, {h: .5}); K.livrosDeitados(-.25, .5, 4.4, 2);
+    K.planta(3.1, 3.9, 1.1);
+    K.quadro(3.39, 1.6, 2.8, .7, .5, K.artes.abstrata, {ry: -Math.PI / 2});
   },
 };

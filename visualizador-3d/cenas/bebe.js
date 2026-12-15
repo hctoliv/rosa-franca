@@ -3,14 +3,19 @@ export default {
   laca: '#efe9de', madeira: '#e8c697', madeiraSw: '#d4ad7c', madPSegue: true,
   cores: [['Verde sálvia', '#9fb3a0'], ['Rosa antigo', '#d8b4a8'], ['Azul bebê', '#b5c6d6'], ['Areia', '#d9c8ad']],
   pisoCor: '#f1d9b8', parede: '#f1ede6',
-  sala: {x0: -.9, x1: 2.6, prof: 3.6, h: 2.6, esq: 3.6, dir: 3.6, rodape: false},
-  sol: [1, 6, 6], solAlvo: [.9, 1, .3], solInt: .75, exposicao: .95,
-  lim: [[-.8, .3, 0], [2.5, 2.2, 2.5]],
+  sala: {x0: -.9, x1: 2.6, prof: 4.2, h: 2.6},
+  solInt: 1.2, exposicao: .95,
+  aberturas: [
+    {parede: 'esq', tipo: 'janela', a: .3, b: 1.6, y0: .9, y1: 2.3, cortina: '#f4f1ec'},
+    {parede: 'dir', tipo: 'porta', a: .5, b: 1.32, mao: 'e'},
+  ],
+  lim: [[-.8, .3, 0], [2.5, 2.2, 4]],
   vistas: [
-    ['Visão geral', [.95, 1.45, 3.8], [.95, 1.2, .3]],
+    ['Visão geral', [.9, 1.55, 4.05], [.9, 1.15, .4]],
     ['Cômoda', [.6, 1.35, 1.8], [.6, .9, .2]],
     ['Estante', [1.4, 1.5, 1.7], [1.65, 1.3, .2]],
-    ['Lateral', [-.7, 1.55, 2.7], [1.0, 1.1, .3]],
+    ['Lateral', [-.6, 1.6, 4.0], [1.3, 1.0, .6]],
+    ['De cima', [.85, 7.5, 7.2], [.85, 0, 2.1]],
   ],
   pontos: [
     [.6, .65, .55, 'Gavetas com palhinha natural e puxador de latão: abra para ver por dentro.', 1],
@@ -20,7 +25,6 @@ export default {
   ],
   montar(K) {
     const {M, bx, cil, mesh, std, THREE, caixa, gaveta, led, contato, livros, vaso, cesto, bicho, arco, tapete, cortina, rnd, grupo, em, caixaDeco} = K;
-    bx(-.9, 2.6, 0, .08, 0, .012, M.branco);
     // painel em madeira com prateleira iluminada
     bx(-.05, 1.36, 0, 2.6, 0, .02, M.mad);
     bx(-.05, 1.36, 1.6, 1.64, .02, .25, M.mad, K.scene, .003);
@@ -59,10 +63,14 @@ export default {
     const nuvem = mesh(new THREE.SphereGeometry(.07, 16, 12), std({color: '#f3ece0', emissive: '#ffe9c4', emissiveIntensity: .4})); nuvem.scale.set(1.3, .8, .4); nuvem.position.set(1.72, 1.76, .2);
     bicho(1.65, 2.098, .18, '#c9c2bb', .9); cesto(1.8, 2.098, .18, .16, .1);
     // porta branca na parede direita e cortina na esquerda
-    const gp = grupo(2.6, 0, 0, -Math.PI / 2);
-    em(gp, () => { bx(.5, 1.4, 0, 2.15, 0, .05, M.branco); bx(.56, 1.34, .005, 2.1, 0, .045, std({color: '#f3f0ea', roughness: .5}), gp, .004); bx(1.22, 1.32, 1.05, 1.07, .045, .07, lat); });
-    const gc = grupo(-.9, 0, 0, Math.PI / 2);
-    em(gc, () => cortina(-1.4, -.2, .12, 2.55, '#f4f1ec'));
     tapete(.8, 1.9, 1.0, '#e9e1d4');
+    // berço, poltrona de amamentação e móbile
+    K.berco(.75, 3.3, 0, M.laca);
+    K.poltrona(2.05, 2.55, -Math.PI * .7, '#e7ddd0'); K.luminariaPe(2.35, 1.95);
+    K.planta(-.6, 3.9, .9);
+    const fio = cil(.002, .55, M.pretoFosco, .75, 2.33, 3.3, K.scene, 4);
+    ['#e8c7b6', '#c9d6c2', '#e8d9b8', '#d6c3e0'].forEach((c, i) => { const a = i * Math.PI / 2; const b = mesh(new THREE.SphereGeometry(.035, 12, 10), std({color: c, roughness: .9})); b.position.set(.75 + Math.cos(a) * .15, 1.95, 3.3 + Math.sin(a) * .15); cil(.0015, .1, M.pretoFosco, .75 + Math.cos(a) * .15, 2.02, 3.3 + Math.sin(a) * .15, K.scene, 4); });
+    cil(.16, .006, M.madP, .75, 2.07, 3.3, K.scene, 32);
+    K.quadro(2.59, 1.6, 3.1, .4, .5, K.artes.folhas, {ry: -Math.PI / 2, moldura: M.madP});
   },
 };

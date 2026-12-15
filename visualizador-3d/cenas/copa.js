@@ -4,14 +4,19 @@ export default {
   cores: [['Verde oliva', '#6f7550'], ['Azul petróleo', '#36586a'], ['Areia', '#d9c8ad'], ['Off-white', '#ebe6de']],
   madeira: '#ecc99c', madeiraSw: '#d8b27f', madPSegue: true,
   piso: 'porcelanato', pisoCor: '#e4e1dc',
-  sala: {x0: -1.4, x1: 3.0, prof: 4, h: 2.7, rodape: false, fundoMat: 'laca'},
-  sol: [3, 5, 6], solInt: 1.1,
-  lim: [[-.5, .3, 0], [2.1, 2.2, 2.5]],
+  sala: {x0: -1.4, x1: 3.0, prof: 4.4, h: 2.7, rodape: ['frente', 'esq', 'dir'], fundoMat: 'laca'},
+  solInt: 1.4,
+  aberturas: [
+    {parede: 'dir', tipo: 'janela', a: 1.7, b: 3.7, y0: .9, y1: 2.3, cortina: '#e9e2d6'},
+    {parede: 'frente', tipo: 'porta', a: -1.1, b: -.25},
+  ],
+  lim: [[-1.2, .3, 0], [2.8, 2.2, 4.2]],
   vistas: [
-    ['Visão geral', [.8, 1.45, 4.2], [.8, 1.35, .2]],
+    ['Visão geral', [.9, 1.6, 4.15], [.8, 1.25, .4]],
     ['Balcão', [.75, 1.3, 1.55], [.8, 1.0, .2]],
-    ['Lateral', [2.3, 1.5, 2.2], [.8, 1.05, .25]],
-    ['De cima', [.8, 3.0, 1.9], [.8, .8, .3]],
+    ['Lateral', [2.7, 1.55, 3.9], [.6, 1.1, .5]],
+    ['Copa inteira', [-1.1, 1.65, 4.1], [1.6, .9, 1.4]],
+    ['De cima', [.8, 7.5, 7.5], [.8, 0, 2.0]],
   ],
   pontos: [
     [.36, 1.02, .3, 'Cuba de apoio com bica dourada de parede: a copa vira um ponto de água sem obra de bancada.', 1],
@@ -84,5 +89,15 @@ export default {
     // quadro de viagem e ar-condicionado
     quadro(.55, 1.72, .005, .42, .6, artes.cartaz, {moldura: std({color: '#b8955a', roughness: .5})});
     arCond(.82, 2.3, .005);
+    // mesa de apoio com cadeiras, planta, relógio e luminária
+    K.mesaRedonda(1.75, 2.75, .42, {tampo: M.mad});
+    K.cadeira(1.3, 2.85, Math.PI / 2 - .3, {mat: M.pretoFosco, assento: M.tecido('#d9cdbb')});
+    K.cadeira(2.2, 2.6, -Math.PI / 2 + .2, {mat: M.pretoFosco, assento: M.tecido('#d9cdbb')});
+    K.vaso(1.75, .76, 2.75, {r: .05, h: .1, mat: M.creme, n: 9, esc: .7});
+    K.pendenteLuz(1.75, 2.75, {L: .75, cor: '#e7e1d6'});
+    K.planta(-1.05, 1.05, 1.15);
+    K.planta(2.7, 4.0, 1.0);
+    K.relogio(-1.38, 1.9, 2.4, Math.PI / 2);
+    K.quadro(-1.385, 1.55, 3.4, .5, .7, artes.folhas, {ry: Math.PI / 2, moldura: std({color: '#b8955a', roughness: .5})});
   },
 };
