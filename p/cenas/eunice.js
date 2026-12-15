@@ -1,28 +1,28 @@
 // Cozinha da Eunice: linear em fendi sem puxadores, aéreos até o teto, nicho do micro-ondas,
 // forno sob a bancada, lava e seca, frontão em porcelanato marmorizado e cristaleira com LED ao lado da geladeira.
 import {extras} from './comum.js';
-const H = 2.6, W = 3.65, P1 = 3.3;
+const H = 2.6, W = 4.55, P1 = 3.3, OX = .9;
 export default {
   laca: '#cbbba8', lacaRough: .5, madeira: '#d4a978', madeiraSw: '#c49a69', madPSegue: true,
   cores: [['Off-white', '#e9e4d9'], ['Cinza', '#8a8681'], ['Verde sálvia', '#7d9a7f'], ['Azul petróleo', '#36586a'], ['Terracota', '#b56d4f']],
   piso: 'porcelanato', pisoCor: '#d9d0c6', parede: '#ede7df',
   sala: {x0: 0, x1: W, prof: P1, h: H, esq: P1, dir: P1, rodape: false, fundo: false},
   sol: [1.8, 9, 2.2], solAlvo: [1.8, 0, 1.2], solInt: .45, exposicao: .9, hemi: .14, fill: .12, env: .5,
-  camCaixas: [[[.6, .3, .95], [3.25, 2.4, 3.05]]],
+  camCaixas: [[[.45, .3, .95], [4.15, 2.4, 3.05]]],
   fov: 58, fovV: 74, az: [-Infinity, Infinity], distMax: 3.4, distMin: .5,
-  lim: [[.5, .3, .6], [3.2, 2.0, 2.8]],
+  lim: [[.5, .3, .6], [4.1, 2.0, 2.8]],
   vistas: [
-    ['Cozinha', [1.55, 1.6, 3.05], [1.85, 1.15, 0]],
-    ['Bancada', [2.0, 1.55, 1.7], [2.0, 1.05, 0]],
-    ['Cristaleira', [2.3, 1.5, 2.0], [0, 1.35, 1.2]],
-    ['Mesa e janela', [.9, 1.55, 1.3], [3.0, 1.0, 2.4]],
+    ['Cozinha', [2.0, 1.6, 3.05], [2.1, 1.15, 0]],
+    ['Bancada', [2.9, 1.55, 1.7], [2.9, 1.05, 0]],
+    ['Cristaleira', [.75, 1.5, 2.4], [.45, 1.35, 0]],
+    ['Mesa e janela', [1.3, 1.55, 1.3], [3.9, 1.0, 2.4]],
   ],
   pontos: [
-    [.4, 1.95, 1.25, 'Cristaleira com portas de vidro em perfil fino, prateleiras de vidro e LED: 90 cm de largura, 36 de profundidade e 2,40 m de altura.', 2],
-    [.4, 1.2, 1.25, 'Nicho livre de 60 cm em madeira, com LED, para o arranjo ou o que você quiser expor.', 2],
-    [3.2, 1.75, .45, 'Nicho do micro-ondas embaixo do aéreo, ao lado do depurador.', 1],
-    [2.55, .5, .64, 'Forno embutido sob a bancada e lava e seca encaixada no fim da linha.', 1],
-    [1.5, 1.6, .3, 'Fita de LED quente sob os aéreos iluminando o frontão marmorizado.', 0],
+    [.45, 1.95, .38, 'Cristaleira com portas de vidro em perfil fino, prateleiras de vidro e LED: 90 cm de largura, 36 de profundidade e 2,40 m de altura.', 2],
+    [.45, 1.2, .38, 'Nicho livre de 60 cm em madeira, com LED, para o arranjo ou o que você quiser expor.', 2],
+    [4.1, 1.75, .45, 'Nicho do micro-ondas embaixo do aéreo, ao lado do depurador.', 1],
+    [3.45, .5, .64, 'Forno embutido sob a bancada e lava e seca encaixada no fim da linha.', 1],
+    [2.4, 1.6, .3, 'Fita de LED quente sob os aéreos iluminando o frontão marmorizado.', 0],
   ],
   montar(K) {
     const {M, bx, cil, std, phys, caixa, porta, portas, gaveta, bancada, cooktop, forno, microondas, geladeira, contato, vaso, led, ledV, rnd, mesh, THREE, planta, pendente, quadro, grupo, em, janelaLado, copos, cadeira, sombraRed} = K;
@@ -35,6 +35,9 @@ export default {
     X.paredeF(0, W, 0, H, P1);
     K.parede(0, W, 0, H, 0);
 
+    // ---------- linha da cozinha (deslocada para a cristaleira caber ao lado da geladeira) ----------
+    const lin = grupo(OX, 0, 0, 0);
+    em(lin, () => {
     // ---------- geladeira ----------
     geladeira(.05, .82, .02, .72, 1.86);
     contato(0, .9, .62, .5);
@@ -43,7 +46,7 @@ export default {
     bx(.88, .9, 0, TOP, 0, D, M.laca);
 
     // ---------- base ----------
-    const b0 = .9, b1 = W;
+    const b0 = .9, b1 = W - OX;
     bx(b0, 2.95, 0, yb, .05, D - .04, M.pretoFosco);
     caixa(b0, 2.95, yb, yt, 0, D, [.45], {lado: M.laca, topo: false, div: [1.58, 2.16]});
     portas(b0, 1.58, 2, yb, yt, D, M.laca, {alterna: true});
@@ -79,9 +82,11 @@ export default {
     X.tabua(2.35, yt + .035, .06, .22, .34, 0, .1);
     X.pote(2.55, yt + .035, .14, .045, .14, '#efe6d6'); X.pote(2.68, yt + .035, .14, .045, .14, '#d9a54c');
 
-    // ---------- cristaleira na parede esquerda (90 x 36 x 240) ----------
+    });
+
+    // ---------- cristaleira na parede do fundo, ao lado da geladeira (90 x 36 x 240) ----------
     const madLuz = M.madP.clone(); madLuz.emissive = new THREE.Color('#ffa64d'); madLuz.emissiveIntensity = .22;
-    const cr = grupo(0, 0, 1.75, Math.PI / 2);
+    const cr = grupo(0, 0, 0, 0);
     em(cr, () => {
       const c0 = 0, c1 = .9, d = .36;
       // armário inferior (90 cm) com portas lisas bege
@@ -111,19 +116,22 @@ export default {
       copos(.56, 1.948, .17, 4);
       mesh(new THREE.LatheGeometry([[0, 0], [.06, 0], [.07, .06], [.06, .12], [.02, .15], [.02, .19], [.03, .2], [0, .22]].map(p => new THREE.Vector2(p[0], p[1])), 24), cristal).position.set(.68, 1.508, .17);
       planta(.68, .17, .3, 2.168); pendente(.68, 2.16, .18, 7);
-      // porta de passagem ao lado
+    });
+    // porta de passagem na parede esquerda
+    const gp = grupo(0, 0, 1.75, Math.PI / 2);
+    em(gp, () => {
       bx(-1.08, -1.02, 0, 2.12, 0, .05, M.branco); bx(-.24, -.18, 0, 2.12, 0, .05, M.branco); bx(-1.08, -.18, 2.1, 2.16, 0, .05, M.branco);
-      bx(-1.02, -.24, .005, 2.1, 0, .04, std({color: '#f4f2ee', roughness: .5}), cr, .004);
-      bx(-.38, -.26, 1.02, 1.05, .04, .1, M.inoxEsc, cr, .006);
+      bx(-1.02, -.24, .005, 2.1, 0, .04, std({color: '#f4f2ee', roughness: .5}), gp, .004);
+      bx(-.38, -.26, 1.02, 1.05, .04, .1, M.inoxEsc, gp, .006);
     });
     // luzes da cristaleira e do nicho
-    [[1.47, 2.2], [2.37, 2.6]].forEach(([y, i]) => { const l = new THREE.RectAreaLight('#ffc27a', i, .3, .86); l.position.set(.2, y, 1.3); l.rotation.x = -Math.PI / 2; K.scene.add(l); });
+    [[1.47, 2.2], [2.37, 2.6]].forEach(([y, i]) => { const l = new THREE.RectAreaLight('#ffc27a', i, .86, .3); l.position.set(.45, y, .2); l.rotation.x = -Math.PI / 2; K.scene.add(l); });
 
     // ---------- janela, mesa de apoio ----------
     janelaLado(W, 1.25, 2.35, 1.05, 2.2, 'dir', {folhas: 2, luz: 1.1, caixilho: std({color: '#8d8f92', metalness: .6, roughness: .4})});
     bx(W - .07, W, 1.03, 1.05, 1.23, 2.37, q);
     planta(W - .1, 1.45, .3, 1.05);
-    const tx = 2.75, tz = 2.6;
+    const tx = 3.65, tz = 2.6;
     cil(.42, .03, M.madP, tx, .74, tz, undefined, 48);
     cil(.04, .7, M.pretoFosco, tx, .37, tz, undefined, 16);
     cil(.22, .02, M.pretoFosco, tx, .01, tz, undefined, 32);
@@ -136,10 +144,10 @@ export default {
     cup.position.set(tx, H - .78, tz);
     cil(.05, .01, new THREE.MeshBasicMaterial({color: '#fff1d6'}), tx, H - .785, tz, undefined, 20);
     const pl = new THREE.PointLight('#ffd49a', .8, 2.2, 2); pl.position.set(tx, H - .85, tz); K.scene.add(pl);
-    quadro(1.6, 1.5, P1 - .02, .7, .5, K.artes.abstrata, {ry: Math.PI});
+    quadro(2.3, 1.5, P1 - .02, .7, .5, K.artes.abstrata, {ry: Math.PI});
 
     // ---------- teto ----------
-    [[1.0, 1.2], [1.9, 1.2], [2.8, 1.2], [1.0, 2.5], [3.0, 2.9]].forEach(([x, z]) => X.spot(x, z, H));
-    X.preench(1.8, 1.4, H, 2.4, 1.4, 1.0);
+    [[.6, 1.0], [1.9, 1.2], [2.8, 1.2], [3.7, 1.2], [1.3, 2.5], [3.9, 2.9]].forEach(([x, z]) => X.spot(x, z, H));
+    X.preench(2.3, 1.4, H, 3.2, 1.4, 1.0);
   },
 };
