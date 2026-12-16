@@ -11,11 +11,11 @@ export default {
   piso: 'porcelanato', pisoCor: '#e3ddd5', parede: '#eee9e2',
   sala: {x0: 0, x1: W, prof: P2, h: H, esq: P2, dir: P2, rodape: false, fundo: false},
   sol: [1.9, 9, 2.0], solAlvo: [1.9, 0, 1.5], solInt: .45, exposicao: .9, hemi: .14, fill: .12, env: .5,
-  camCaixas: [[[.3, .3, .92], [3.45, 2.4, 1.42]], [[.1, .3, 1.42], [.7, 2.1, 1.85]], [[.3, .3, 1.85], [3.5, 2.4, 5.55]]],
+  camCaixas: [[[.3, .3, .92], [3.5, 2.4, 5.55]]],
   fov: 62, fovV: 76, az: [-Infinity, Infinity], distMax: 3.6, distMin: .5,
   lim: [[.4, .3, .3], [3.6, 2.0, 4.5]],
   vistas: [
-    ['Cozinha', [3.4, 1.6, 1.4], [1.2, 1.15, .2]],
+    ['Cozinha', [3.1, 1.7, 2.9], [1.5, 1.0, .2]],
     ['Bancada', [1.7, 1.6, 1.4], [1.7, 1.0, 0]],
     ['Da entrada', [.5, 1.6, 1.5], [2.7, 1.0, .3]],
     ['Lavanderia', [1.3, 1.55, 1.35], [3.8, 1.0, .6]],
@@ -37,9 +37,6 @@ export default {
     // ---------- fechamento ----------
     X.teto(-.1, W + .1, -.1, P2 + .1, H);
     K.parede(0, W, 0, H, 0);
-    // divisória entre cozinha e jantar, com o vão de passagem junto da parede de entrada
-    X.paredeF(.75, W, 0, H, C); K.parede(.75, W, 0, H, C + .12);
-    bx(.74, .75, 0, H, C, C + .12, M.parede);
     X.paredeF(0, W, 0, H, P2);
 
     // revestimento geométrico (branco com losangos pretos)
