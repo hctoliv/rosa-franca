@@ -1,5 +1,5 @@
 // Cozinha e área de serviço da Sheila (corredor de 1,60 x 3,80 m da planta, final 06):
-// base em laca rosé com portas e gavetas almofadadas e puxadores pretos, aéreos em madeira clara
+// base em laca rosé com portas e gavetas almofadadas e puxadores pretos, aéreos azul-marinho
 // com portas de vidro canelado, revestimento geométrico, lava-louças, tanque e porta de vidro para a varanda.
 // Do outro lado do vão, o jantar.
 import {extras} from './comum.js';
@@ -7,7 +7,7 @@ const H = 2.6, W = 3.8, C = 1.6, P2 = 5.85;
 export default {
   laca: '#c49a94', lacaRough: .55, madeira: '#e9ddcc', madeiraSw: '#d9cbb8', madPSegue: true,
   cores: [['Off-white', '#e9e4d9'], ['Verde sálvia', '#7d9a7f'], ['Azul petróleo', '#36586a'], ['Grafite', '#4b4b4e'], ['Terracota', '#b56d4f']],
-  rotuloCor: 'Cor das portas de baixo', rotuloMad: 'Madeira dos aéreos',
+  rotuloCor: 'Cor das portas de baixo', rotuloMad: 'Madeira do jantar',
   piso: 'porcelanato', pisoCor: '#e3ddd5', parede: '#eee9e2',
   sala: {x0: 0, x1: W, prof: P2, h: H, esq: P2, dir: P2, rodape: false, fundo: false},
   sol: [1.9, 9, 2.0], solAlvo: [1.9, 0, 1.5], solInt: .45, exposicao: .9, hemi: .14, fill: .12, env: .5,
@@ -23,7 +23,7 @@ export default {
   ],
   pontos: [
     [1.2, .55, .64, 'Gavetões e portas almofadadas em laca rosé, com puxadores pretos longos.', 1],
-    [1.5, 2.0, .38, 'Aéreos em madeira clara com portas de vidro canelado: mostram a louça sem expor tudo.', 1],
+    [1.5, 2.0, .38, 'Aéreos azul-marinho com portas de vidro canelado em moldura preta: mostram a louça sem expor tudo.', 1],
     [2.0, .45, .64, 'Lava-louças embutida sob a bancada, ao lado da cuba.', 1],
     [1.6, 1.2, .02, 'Revestimento geométrico preto e branco com fita de LED quente embaixo dos aéreos.', 1],
     [3.55, 1.0, .3, 'Área de serviço no fim do corredor, com tanque e lavadora junto da porta da varanda.', 3],
@@ -52,12 +52,14 @@ export default {
     const azulejo = phys({map: tAz, roughness: .25, clearcoat: .5, clearcoatRoughness: .15});
     K.TILE.set(azulejo, [.4, .4]);
 
+    const marinho = phys({color: '#1e2638', roughness: .42, clearcoat: .35, clearcoatRoughness: .3});
+    const moldPreta = phys({color: '#121318', roughness: .4, clearcoat: .3});
     // ---------- geladeira na entrada do corredor ----------
     geladeira(.06, .78, .02, .72, 1.86);
     contato(0, .82, .62, .4);
-    caixa(0, .82, 1.95, TOP, 0, D, [], {lado: M.mad});
-    portas(0, .82, 2, 1.95, TOP, D, M.mad, {alterna: true, shaker: true, moldura: .07});
-    bx(.8, .82, 0, TOP, 0, D, M.mad);
+    caixa(0, .82, 1.95, TOP, 0, D, [], {lado: marinho});
+    portas(0, .82, 2, 1.95, TOP, D, marinho, {alterna: true, shaker: true, moldura: .07});
+    bx(.8, .82, 0, TOP, 0, D, marinho);
 
     // ---------- base rosé almofadada ----------
     const b0 = .82, b1 = 3.25;
@@ -97,17 +99,17 @@ export default {
     bx(3.28, 3.78, 1.6, 1.63, 0, .26, M.madP, undefined, .004);
     K.cesto(3.42, 1.63, .13, .22, .13); X.frasco(3.65, 1.63, .12);
 
-    // ---------- aéreos em madeira clara com vidro canelado ----------
+    // ---------- aéreos azul-marinho com vidro canelado ----------
     const a0 = b0, a1 = 3.78, ay = 1.55;
-    caixa(a0, a1, ay, TOP, 0, .36, [1.98], {lado: M.mad, base: M.mad, div: [1.62, 2.12, 2.72]});
+    caixa(a0, a1, ay, TOP, 0, .36, [1.98], {lado: marinho, base: marinho, div: [1.62, 2.12, 2.72]});
     const tCan = new THREE.CanvasTexture(tela(64, 8, (g, w, h) => { for (let x = 0; x < w; x++) { const v = 200 + Math.round(45 * Math.sin(x / w * Math.PI * 8)); g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(x, 0, 1, h); } }));
     tCan.wrapS = THREE.RepeatWrapping; tCan.repeat.set(10, 1);
     const canelado = phys({color: '#f2efe8', map: tCan, transparent: true, opacity: .55, roughness: .15, clearcoat: 1, depthWrite: false});
-    const vidroCan = (x0, x1, hinge) => { const p = porta(x0, x1, ay, TOP, .36, M.mad, {hinge, vidro: true}); p.traverse(o => { if (o.material === M.vidro) o.material = canelado; }); };
+    const vidroCan = (x0, x1, hinge) => { const p = porta(x0, x1, ay, TOP, .36, moldPreta, {hinge, vidro: true}); p.traverse(o => { if (o.material === M.vidro) o.material = canelado; }); };
     vidroCan(a0, 1.22, 'l'); vidroCan(1.22, 1.62, 'r');
-    porta(1.62, 2.12, ay + .07, TOP, .36, M.mad, {basc: true, cima: true, shaker: true, moldura: .07});
+    porta(1.62, 2.12, ay + .07, TOP, .36, marinho, {basc: true, cima: true, shaker: true, moldura: .07});
     vidroCan(2.12, 2.42, 'l'); vidroCan(2.42, 2.72, 'r');
-    portas(2.72, a1, 2, ay, TOP, .36, M.mad, {alterna: true, shaker: true, moldura: .07});
+    portas(2.72, a1, 2, ay, TOP, .36, marinho, {alterna: true, shaker: true, moldura: .07});
     // pratos e copos dentro dos aéreos de vidro
     for (let i = 0; i < 9; i++) { const pr = cil(.11, .012, std({color: i % 3 ? '#efe9de' : '#d7b75e', roughness: .4}), a0 + .2 + (i % 3) * .2, 1.58 + Math.floor(i / 3) * .016, .18, undefined, 28); }
     K.copos(2.18, 2.0, .17, 4);
