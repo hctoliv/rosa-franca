@@ -17,12 +17,12 @@ export default {
     ['Da janela', [3.35, 1.7, 1.3], [0, 1.0, 1.35]],
     ['Pia e cooktop', [1.2, 1.55, 1.65], [1.2, 1.0, 0]],
     ['Geladeira e torre', [1.1, 1.6, .95], [1.1, 1.2, P1]],
-    ['Lavanderia', [2.2, 1.6, 1.3], [3.8, 1.0, 1.3]],
+    ['Lavanderia', [1.9, 1.7, 1.6], [3.3, 1.25, .25]],
   ],
   pontos: [
     [1.6, 1.7, .03, 'Parede da pia inteira em porcelanato de placas grandes: sem aéreos, a cozinha fica mais leve.', 2],
     [.65, .5, .62, 'Pia maior logo na entrada, com gaveteiro e portas sem puxador.', 2],
-    [2.85, 1.1, .3, 'Tanque embutido na mesma bancada, junto do balcão da lavanderia.', 4],
+    [3.45, .5, .62, 'Lavanderia no fim do corredor: tanque embutido, lava e seca sob o balcão, prateleira e varal de teto.', 4],
     [1.15, 1.2, P1 - .62, 'Torre quente com forno e micro-ondas na altura dos olhos, ao lado da geladeira.', 3],
     [2.4, 1.6, P1 - .38, 'Balcão com aéreos e fita de LED, e o armário baixo da lavanderia no fim.', 4],
   ],
@@ -49,7 +49,13 @@ export default {
     [[yb, .29], [.29, .48], [.48, .67], [.67, yt]].forEach(([a, b]) => gaveta(1.3, 2.1, a, b, D, {semPux: true, prof: .45}));
     porta(2.1, 2.55, yb, yt, D, M.laca, {hinge: 'r'});
     portas(2.55, 3.15, 2, yb, yt, D, M.laca, {alterna: true});
-    portas(3.15, W - .02, 2, yb, yt, D, M.laca, {alterna: true});
+    // lavanderia no fim do corredor: lava e seca sob o balcão, prateleira e varal de teto
+    X.lavaFrontal(3.17, W - .04, D - .02, '#e6e6e8');
+    bx(3.15, 3.17, 0, yt, 0, D, M.laca);
+    bx(2.58, W - .02, 1.62, 1.65, 0, .28, q, undefined, .004);
+    K.cesto(2.75, 1.65, .14, .22, .13); X.frasco(3.1, 1.65, .12); X.frasco(3.2, 1.65, .14); K.cesto(3.5, 1.65, .14, .2, .12);
+    for (let i = 0; i < 6; i++) bx(2.7 + i * .17 - .006, 2.7 + i * .17 + .006, H - .36, H - .348, .35, 2.15, M.inox, undefined, .004);
+    [.35, 2.15].forEach(z => { bx(2.66, 3.6, H - .37, H - .34, z - .015, z + .015, M.inox); bx(3.12, 3.14, H - .34, H, z - .01, z + .01, M.inox); });
     bancada(0, 2.55, 0, D + .02, yt + .03, q, [.25, 1.05, .1, .47]);
     bancada(2.55, W, 0, D + .02, yt + .03, q, [2.62, 3.08, .08, .5]);
     K.torneira(.65, yt + .03, .06, M.inox, false);
