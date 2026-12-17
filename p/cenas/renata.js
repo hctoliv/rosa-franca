@@ -1,5 +1,5 @@
 // Cozinha da Renata em corredor, como ela descreveu olhando da porta:
-// à esquerda a pia maior, o cooktop de 4 bocas, o tanque e o balcão (parede em porcelanato bege em placas);
+// à esquerda a pia maior, o cooktop de 4 bocas e o balcão; no fundo, em frente à janela, a lavanderia com tanque (parede em porcelanato bege em placas);
 // à direita a geladeira duas portas, a torre quente, o armário, o balcão e o armário baixo da lavanderia.
 import {extras} from './comum.js';
 const H = 2.65, W = 3.8, P1 = 2.7;
@@ -9,20 +9,20 @@ export default {
   piso: 'porcelanato', pisoCor: '#d8cbbd', parede: '#ece5db',
   sala: {x0: 0, x1: W, prof: P1, h: H, esq: P1, dir: P1, rodape: false, fundo: false},
   sol: [1.9, 9, 1.4], solAlvo: [1.9, 0, 1.2], solInt: .45, exposicao: .9, hemi: .14, fill: .12, env: .5,
-  camCaixas: [[[.35, .3, .95], [3.35, 2.4, 1.65]]],
+  camCaixas: [[[.35, .3, .95], [2.95, 2.4, 1.65]]],
   fov: 62, fovV: 76, az: [-Infinity, Infinity], distMax: 3.4, distMin: .5,
   lim: [[.3, .3, .3], [3.7, 2.0, 2.4]],
   vistas: [
     ['Da porta', [.4, 1.75, 1.3], [3.2, .9, 1.25]],
-    ['Da janela', [3.35, 1.7, 1.3], [0, 1.0, 1.35]],
+    ['Da janela', [2.95, 1.7, 1.3], [0, 1.0, 1.35]],
     ['Pia e cooktop', [1.2, 1.55, 1.65], [1.2, 1.0, 0]],
     ['Geladeira e torre', [1.1, 1.6, .95], [1.1, 1.2, P1]],
-    ['Lavanderia', [1.9, 1.7, 1.6], [3.3, 1.25, .25]],
+    ['Lavanderia', [1.9, 1.65, 1.3], [3.8, 1.0, 1.35]],
   ],
   pontos: [
     [1.6, 1.7, .03, 'Parede da pia inteira em porcelanato de placas grandes: sem aéreos, a cozinha fica mais leve.', 2],
     [.65, .5, .62, 'Pia maior logo na entrada, com gaveteiro e portas sem puxador.', 2],
-    [3.45, .5, .62, 'Lavanderia no fim do corredor: tanque embutido, lava e seca sob o balcão, prateleira e varal de teto.', 4],
+    [W - .62, .5, 1.1, 'Lavanderia em frente à janela: tanque embutido no balcão, lava e seca ao lado e varal de teto.', 4],
     [1.15, 1.2, P1 - .62, 'Torre quente com forno e micro-ondas na altura dos olhos, ao lado da geladeira.', 3],
     [2.4, 1.6, P1 - .38, 'Balcão com aéreos e fita de LED, e o armário baixo da lavanderia no fim.', 4],
   ],
@@ -42,31 +42,38 @@ export default {
     bx(0, W, 1.5 - .0015, 1.5 + .0015, 0, .001, junta);
 
     X.brilho(0, W, H - .005, .004, 1.3, .28);
-    // ---------- lado esquerdo: pia, cooktop, tanque e balcão ----------
+    // ---------- lado esquerdo: pia, cooktop e balcão ----------
     bx(0, W, 0, yb, .05, D - .04, M.pretoFosco);
-    caixa(0, W, yb, yt, 0, D, [.45], {lado: M.laca, topo: false, div: [1.3, 2.1, 2.55, 3.15]});
+    caixa(0, W - D, yb, yt, 0, D, [.45], {lado: M.laca, topo: false, div: [1.3, 2.1, 2.55]});
     portas(.02, 1.3, 2, yb, yt, D, M.laca, {alterna: true});
     [[yb, .29], [.29, .48], [.48, .67], [.67, yt]].forEach(([a, b]) => gaveta(1.3, 2.1, a, b, D, {semPux: true, prof: .45}));
     porta(2.1, 2.55, yb, yt, D, M.laca, {hinge: 'r'});
-    portas(2.55, 3.15, 2, yb, yt, D, M.laca, {alterna: true});
-    // lavanderia no fim do corredor: lava e seca sob o balcão, prateleira e varal de teto
-    X.lavaFrontal(3.17, W - .04, D - .02, '#e6e6e8');
-    bx(3.15, 3.17, 0, yt, 0, D, M.laca);
-    bx(2.58, W - .02, 1.62, 1.65, 0, .28, q, undefined, .004);
-    K.cesto(2.75, 1.65, .14, .22, .13); X.frasco(3.1, 1.65, .12); X.frasco(3.2, 1.65, .14); K.cesto(3.5, 1.65, .14, .2, .12);
-    for (let i = 0; i < 6; i++) bx(2.7 + i * .17 - .006, 2.7 + i * .17 + .006, H - .36, H - .348, .35, 2.15, M.inox, undefined, .004);
-    [.35, 2.15].forEach(z => { bx(2.66, 3.6, H - .37, H - .34, z - .015, z + .015, M.inox); bx(3.12, 3.14, H - .34, H, z - .01, z + .01, M.inox); });
-    bancada(0, 2.55, 0, D + .02, yt + .03, q, [.25, 1.05, .1, .47]);
-    bancada(2.55, W, 0, D + .02, yt + .03, q, [2.62, 3.08, .08, .5]);
+    portas(2.55, W - D, 2, yb, yt, D, M.laca, {alterna: true});
+    bx(W - D, W, yb, yt, D - .02, D, M.laca);
+    bancada(0, W, 0, D + .02, yt + .03, q, [.25, 1.05, .1, .47]);
     K.torneira(.65, yt + .03, .06, M.inox, false);
     cooktop(1.4, 2.0, yt + .03, .08, .54, true);
-    torneiraParede(2.85, yt + .32, 0, M.inox);
-    // decoração
     X.frasco(1.15, yt + .03, .1); X.frasco(1.22, yt + .03, .14);
     K.panela(1.56, yt + .04, .21, '#d8d2c8', .09);
     X.tabua(2.2, yt + .03, .06, .26, .34, 0, .1);
-    X.pote(3.35, yt + .03, .2, .045, .1, '#efe9df'); X.pote(3.46, yt + .03, .22, .04, .08, '#efe9df');
-    vaso(3.62, yt + .03, .3, {r: .07, h: .12, mat: std({color: '#ebe6dd', roughness: .6}), n: 14, esc: .9});
+    X.pote(2.75, yt + .03, .2, .045, .1, '#efe9df'); X.pote(2.86, yt + .03, .22, .04, .08, '#efe9df');
+    vaso(3.45, yt + .03, .3, {r: .07, h: .12, mat: std({color: '#ebe6dd', roughness: .6}), n: 14, esc: .9});
+
+    // ---------- lavanderia em frente à janela (grupo virado para -x; x local = z do mundo) ----------
+    const g = grupo(W, 0, 0, -Math.PI / 2);
+    em(g, () => {
+      bx(D, 2.06, 0, yb, .05, D - .04, M.pretoFosco);
+      caixa(D, 1.43, yb, yt, 0, D, [.45], {lado: M.laca, topo: false});
+      portas(D + .02, 1.43, 2, yb, yt, D, M.laca, {alterna: true});
+      X.lavaFrontal(1.45, 2.04, D - .02, '#e6e6e8');
+      bancada(D, 2.06, 0, D + .02, yt + .03, q, [.86, 1.3, .1, .42]);
+      bx(D, 2.06, yt + .03, yt + .13, 0, .015, q);
+      torneiraParede(1.08, yt + .3, 0, M.inox);
+      X.frasco(1.6, yt + .03, .12); K.cesto(1.85, yt + .03, .2, .22, .13);
+    });
+    // varal de teto sobre a lavanderia
+    for (let i = 0; i < 6; i++) bx(2.85 + i * .15 - .006, 2.85 + i * .15 + .006, H - .36, H - .348, .7, 2.0, M.inox, undefined, .004);
+    [.7, 2.0].forEach(z => { bx(2.8, 3.65, H - .37, H - .34, z - .015, z + .015, M.inox); bx(3.2, 3.22, H - .34, H, z - .01, z + .01, M.inox); });
 
     // ---------- fundo: janela ----------
     janelaLado(W, .9, 1.8, 1.12, 2.15, 'dir', {folhas: 2, luz: 1.1, caixilho: std({color: '#8d8f92', metalness: .6, roughness: .4})});
