@@ -17,6 +17,7 @@ const TEXTO = {
   geladeira: 'Vão da geladeira com armário em cima.',
   'torre-forno': 'Torre quente com forno e micro-ondas na altura dos olhos.',
   'torre-nichos': 'Torre com nichos em madeira e LED.',
+  'torre-nichos-eletros': 'Torre com nichos em madeira e LED para o forno elétrico, o micro-ondas e a air fryer.',
   'armario-alto': 'Armário alto para despensa.',
   'lava-seca': 'Lava e seca encaixada sob a bancada.',
 };
@@ -53,7 +54,7 @@ export function cena(S) {
     c[0] = Math.min(Math.max(c[0], mx0), mx1); c[2] = Math.min(Math.max(c[2], mz0), mz1);
     vistas.push([paredes[w].nome || NOME[w], c, t]);
     for (const m of r) {
-      const k = m.tipo === 'pia' && m.dupla ? 'pia-dupla' : m.tipo === 'cooktop' && m.forno ? 'cooktop-forno' : m.tipo;
+      const k = m.tipo === 'pia' && m.dupla ? 'pia-dupla' : m.tipo === 'cooktop' && m.forno ? 'cooktop-forno' : m.tipo === 'torre-nichos' && m.nichos ? 'torre-nichos-eletros' : m.tipo;
       const txt = m.nota || TEXTO[k]; if (!txt) continue;
       const y = ALTOS.has(m.tipo) ? 1.35 : .5;
       pontos.push([...mundo(w, (m.s0 + m.s1) / 2, ALTOS.has(m.tipo) ? D + .05 : D + .03, y), txt, vi]);
@@ -181,9 +182,17 @@ export function cena(S) {
                 ns.forEach(([a, b]) => { bx(x0 + .018, x1 - .018, a, a + .02, .01, D - .02, M.mad); bx(x0 + .018, x1 - .018, a, b, .01, .02, M.mad); led(x0 + .03, x1 - .03, b, D / 2, .9); });
                 bx(x0 + .018, x1 - .018, 2.16, 2.18, .01, D - .02, M.mad);
                 portas(x0, x1, wd > .62 ? 2 : 1, 2.18, TOP, D, M.laca, {alterna: true});
-                vaso((x0 + x1) / 2, .94, D / 2, {r: .06, h: .14, mat: std({color: '#e9e2d6', roughness: .6}), n: 12, esc: .9});
-                K.livros(x0 + .08, 1.36, D / 2 - .1, 5);
-                K.copos((x0 + x1) / 2 - .05, 1.78, D / 2 - .05, 3);
+                const cx = (x0 + x1) / 2, preto = std({color: '#1c1d20', roughness: .35, metalness: .2});
+                const itens = m.nichos || ['vaso', 'livros', 'copos'];
+                itens.slice(0, 3).forEach((it, i) => {
+                  const y = ns[i][0] + .02;
+                  if (it === 'microondas') microondas(cx - .25, cx + .25, y, y + .3, D - .06);
+                  else if (it === 'forno') { bx(cx - .24, cx + .24, y, y + .3, .12, D - .06, preto, undefined, .015); bx(cx - .2, cx + .1, y + .05, y + .25, D - .06, D - .055, phys({color: '#121316', roughness: .05, clearcoat: 1})); [-0.17, -0.13].forEach(dy => cil(.016, .02, M.inoxEsc, cx + .17, y + .3 + dy, D - .05, undefined, 16).rotation.x = Math.PI / 2); bx(cx - .2, cx + .1, y + .24, y + .25, D - .055, D - .03, M.inoxEsc); }
+                  else if (it === 'airfryer') { const b = cil(.14, .3, preto, cx, y + .15, D / 2 + .02, undefined, 32); bx(cx - .1, cx + .1, y + .03, y + .17, D / 2 + .14, D / 2 + .17, preto, undefined, .02); bx(cx - .06, cx + .06, y + .2, y + .26, D / 2 + .14, D / 2 + .155, phys({color: '#0d0e10', roughness: .1, clearcoat: 1})); }
+                  else if (it === 'livros') K.livros(x0 + .08, y, D / 2 - .1, 5);
+                  else if (it === 'copos') K.copos(cx - .05, y, D / 2 - .05, 3);
+                  else vaso(cx, y, D / 2, {r: .06, h: .14, mat: std({color: '#e9e2d6', roughness: .6}), n: 12, esc: .9});
+                });
               } else {
                 caixa(x0, x1, yb, TOP, 0, D, [.6, 1.2, 1.8], {lado: M.laca});
                 portas(x0, x1, wd > .62 ? 2 : 1, yb, TOP, D, M.laca, {alterna: true});
