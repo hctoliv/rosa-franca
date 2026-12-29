@@ -151,6 +151,9 @@ export function cena(S) {
                 bx(cx - hw / 2, cx + hw / 2, 1.62, 1.68, .02, .5, M.inox, undefined, .006);
                 bx(cx - .16, cx + .16, 1.68, H, .02, .3, M.inox, undefined, .004);
                 bx(cx - hw / 2 + .03, cx + hw / 2 - .03, 1.615, 1.62, .06, .46, std({color: '#2a2b2e', roughness: .4, metalness: .4}));
+              } else if (janelaEm(w, m.s0, m.s1) && paredes[w].sobre_janela && m.aereo !== false) {
+                const jt = Math.max(...ab.filter(o => o.tipo === 'janela' && o.parede === w && o.de < m.s1 && o.de + o.largura > m.s0).map(o => (o.peitoril ?? 1.1) + (o.altura ?? 1.1))) + .06;
+                if (TOP - jt > .2) { caixa(x0, x1, jt, TOP, 0, .35, [], {lado: M.laca, base: M.laca}); porta(x0, x1, jt, TOP, .35, M.laca, {basc: true, cima: true}); led(x0 + .02, x1 - .02, jt, .33, 1.2 * wd); }
               } else if (paredes[w].aereos !== false && m.aereo !== false && !janelaEm(w, m.s0, m.s1)) {
                 caixa(x0, x1, ay, ay1, 0, .35, [(ay + ay1) / 2], {lado: M.laca, base: M.laca});
                 if (m.nicho) { bx(x0 + .018, x1 - .018, ay + .018, ay1 - .018, .01, .015, M.mad); led(x0 + .02, x1 - .02, ay1 - .02, .2, 1.2); }
