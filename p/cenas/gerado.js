@@ -152,6 +152,7 @@ export function cena(S) {
                 bx(cx - hw / 2, cx + hw / 2, 1.62, 1.68, .02, .5, M.inox, undefined, .006);
                 bx(cx - .16, cx + .16, 1.68, H, .02, .3, M.inox, undefined, .004);
                 bx(cx - hw / 2 + .03, cx + hw / 2 - .03, 1.615, 1.62, .06, .46, std({color: '#2a2b2e', roughness: .4, metalness: .4}));
+                if (m.painel) { const pw = m.painel / 2; bx(cx - pw, cx + pw, TOP - .45, TOP, 0, .35, M.mad, undefined, .004); }
               } else if (janelaEm(w, m.s0, m.s1) && paredes[w].sobre_janela && m.aereo !== false) {
                 const jt = Math.max(...ab.filter(o => o.tipo === 'janela' && o.parede === w && o.de < m.s1 && o.de + o.largura > m.s0).map(o => (o.peitoril ?? 1.1) + (o.altura ?? 1.1))) + .06;
                 if (TOP - jt > .2) { caixa(x0, x1, jt, TOP, 0, .35, [], {lado: M.laca, base: M.laca}); porta(x0, x1, jt, TOP, .35, M.laca, {basc: true, cima: true}); led(x0 + .02, x1 - .02, jt, .33, 1.2 * wd); }
@@ -176,7 +177,7 @@ export function cena(S) {
                 forno(x0 + .04, x1 - .04, .92, 1.48, D, true); microondas(x0 + .05, x1 - .05, 1.52, 1.84, D);
                 portas(x0, x1, wd > .62 ? 2 : 1, 1.88, TOP, D, M.laca, {alterna: true});
               } else if (m.tipo === 'torre-nichos') {
-                caixa(x0, x1, yb, TOP, 0, D, [], {lado: M.laca});
+                caixa(x0, x1, yb, TOP, 0, D, [], {lado: m.madeira ? M.mad : M.laca});
                 portas(x0, x1, wd > .62 ? 2 : 1, yb, .9, D, M.laca, {alterna: true});
                 const ns = [[.92, 1.32], [1.34, 1.74], [1.76, 2.16]];
                 ns.forEach(([a, b]) => { bx(x0 + .018, x1 - .018, a, a + .02, .01, D - .02, M.mad); bx(x0 + .018, x1 - .018, a, b, .01, .02, M.mad); led(x0 + .03, x1 - .03, b, D / 2, .9); });
